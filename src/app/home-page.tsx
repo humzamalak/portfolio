@@ -83,15 +83,15 @@ export default function HomePage({ notes }: { notes: HomeNote[] }) {
         <div className="hero-copy">
           <p className="eyebrow"><i /> Available for platform &amp; DevOps work</p>
           <h1>Make the<br /><em>invisible</em> work.</h1>
-          <p className="hero-lede">I&apos;m Humza, a DevOps Engineer who turns cloud complexity into calm, observable systems that teams can ship with confidence.</p>
-          <div className="hero-actions"><a className="button button-dark" href="#work">See selected work <span>↓</span></a><a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL} <span>↗</span></a></div>
+          <p className="hero-lede">I&apos;m Humza, an infrastructure and HPC engineer. At LSE I build and run the compute that researchers depend on, after 4+ years as a DevOps engineer on AWS and Kubernetes.</p>
+          <div className="hero-actions"><a className="button button-dark" href="#work">See selected work <span>↓</span></a><a className="text-link" href="/HumzaMalak_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) <span>↓</span></a><a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL} <span>↗</span></a></div>
         </div>
         <aside className="hero-panel" aria-label="Summary">
           <div className="hero-panel-bar"><i /><i /><i /><span>humza@platform: ~</span></div>
           <p className="hero-panel-cmd"><span>$</span> humza status</p>
           <dl>
-            <div><dt>role</dt><dd>DevOps / platform engineer</dd></div>
-            <div><dt>since</dt><dd>2020 · 4 roles, UK remote</dd></div>
+            <div><dt>role</dt><dd>HPC &amp; research cloud engineer · LSE</dd></div>
+            <div><dt>since</dt><dd>2020 · 5 roles, UK</dd></div>
             <div><dt>cloud</dt><dd>AWS (EKS, EC2, S3, IAM) · Cloudflare</dd></div>
             <div><dt>delivery</dt><dd>Terraform · Argo CD · GitHub Actions</dd></div>
             <div><dt>observe</dt><dd>Prometheus · Grafana · ELK</dd></div>

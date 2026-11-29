@@ -22,6 +22,36 @@ export interface ExperienceRole {
 
 export const experience: ExperienceRole[] = [
   {
+    id: "hpc-lse-2025",
+    company: "London School of Economics and Political Science (LSE)",
+    role: "HPC & Research Cloud Engineer",
+    startDate: "2025-02",
+    current: true,
+    location: "London, UK",
+    description: "Building LSE's new High Performance Computing system, running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
+    achievements: [
+      "Building LSE's new HPC system end to end: design, provisioning, configuration, testing and rollout to research users",
+      "Run Fabian, LSE's cloud-based HPC system: operations, capacity, software environments, reliability and debugging of user jobs",
+      "Manage the RONIN research cloud platform on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets",
+      "Work with researchers to match workloads to the right compute and storage, set up environments, and scale and troubleshoot their code",
+      "Automate provisioning and maintenance in Python and infrastructure as code so research environments are consistent and reproducible"
+    ],
+    metrics: [],
+    techStack: [
+      "HPC",
+      "RONIN",
+      "AWS",
+      "Python",
+      "Infrastructure as Code"
+    ],
+    highlights: [
+      "HPC System Build",
+      "Cloud HPC (Fabian)",
+      "RONIN Research Cloud",
+      "Researcher Support"
+    ]
+  },
+  {
     id: "devops-eas-2023-2025",
     company: "Enterprise Architecture Solutions",
     role: "DevOps Engineer",
@@ -123,7 +153,7 @@ export const experience: ExperienceRole[] = [
     company: "Penta Technology",
     role: "DevOps Engineer",
     startDate: "2021-03",
-    endDate: "2021-06",
+    endDate: "2021-05",
     current: false,
     location: "Remote, UK",
     description: "Provisioned and maintained cloud environments with Terraform and Ansible whilst automating microservices pipelines to speed releases.",
@@ -155,7 +185,7 @@ export const experience: ExperienceRole[] = [
     company: "Grabyo",
     role: "Junior DevSecOps Engineer",
     startDate: "2020-11",
-    endDate: "2021-02",
+    endDate: "2021-01",
     current: false,
     location: "Remote, UK",
     description: "Automated secure AWS networking and standardised environment provisioning to improve scalability and onboarding.",
