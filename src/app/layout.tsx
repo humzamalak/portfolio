@@ -13,9 +13,9 @@ import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 import { ConsentBanner } from "@/components/consent";
 
-const title = "Humza Malak — Platform & DevOps Engineer";
-const description = "Humza Malak designs calm, observable cloud platforms and delivery systems.";
-const socialDescription = "Cloud foundations, delivery systems, and platform reliability.";
+const title = "Humza Malak — Infrastructure & HPC Engineer";
+const description = "Humza Malak builds and runs the compute that researchers run on: HPC, research cloud, AWS and Kubernetes.";
+const socialDescription = "Infrastructure and HPC engineer. Research computing, distributed systems, automation.";
 const ogImage = { url: "/og-image.jpg", width: 1200, height: 630, alt: title };
 
 export const metadata: Metadata = {
