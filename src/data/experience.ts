@@ -12,7 +12,7 @@ export interface ExperienceRole {
   startDate: string;
   endDate?: string;
   current: boolean;
-  location: string;
+  location?: string;
   description: string;
   achievements: string[];
   metrics: ExperienceMetric[];
@@ -27,7 +27,6 @@ export const experience: ExperienceRole[] = [
     role: "HPC & Research Cloud Engineer",
     startDate: "2025-02",
     current: true,
-    location: "London, UK",
     description: "Building LSE's new High Performance Computing system, running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
     achievements: [
       "Building LSE's new HPC system end to end: design, provisioning, configuration, testing and rollout to research users",
@@ -59,13 +58,14 @@ export const experience: ExperienceRole[] = [
     endDate: "2025-01",
     current: false,
     location: "Remote, UK",
-    description: "Led modernisation of a legacy monolith into Kubernetes-based microservices, delivering faster deployments and greater scalability across environments.",
+    description: "Modernised a legacy monolith into Kubernetes-based microservices, improving scalability and cutting deployment time by 60%.",
     achievements: [
-      "Reduced deployment time by 60% through microservices migration and pipeline optimisation",
-      "Built Jenkins pipelines integrated with Bitbucket and Kubernetes, cutting manual release steps by 70%",
-      "Provisioned multi-region AWS infrastructure with Terraform (EKS, IAM, VPC peering) to improve resilience",
-      "Implemented HashiCorp Vault sidecar-based secrets injection eliminating plaintext secrets",
-      "Deployed ELK, Prometheus, and Grafana for full observability, reducing incident resolution time by 40%"
+      "Modernised a legacy monolith into Kubernetes-based microservices, cutting deployment time by 60%",
+      "Built Jenkins CI/CD pipelines integrated with Bitbucket and Kubernetes, reducing manual release steps by 70%",
+      "Designed and provisioned multi-region AWS infrastructure with Terraform, improving resilience and business continuity",
+      "Integrated HashiCorp Vault for secrets management, eliminating plaintext credentials and improving compliance",
+      "Implemented end-to-end observability with ELK, Prometheus and Grafana, reducing incident resolution time by 40%",
+      "Developed Helm deployment templates across test, staging and production to eliminate configuration drift"
     ],
     metrics: [
       { label: "Deployment Time", value: 60, unit: "%", improvement: "reduction" },
@@ -108,13 +108,12 @@ export const experience: ExperienceRole[] = [
     endDate: "2023-09",
     current: false,
     location: "Remote, UK",
-    description: "Managed AWS services supporting customer-facing apps with 10,000+ concurrent users, maintaining high availability and accelerating delivery.",
+    description: "Managed AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime.",
     achievements: [
-      "Ensured 99.9% uptime across EC2, S3, IAM, and EKS workloads",
-      "Refactored Terraform modules and CloudFormation stacks, reducing infra deployment times by 50%",
-      "Automated CI/CD with Jenkins, GitLab CI, and GitHub Actions to triple deployment frequency",
-      "Diagnosed and resolved server/network/database incidents, cutting MTTR by 35%",
-      "Partnered with dev teams to streamline deployments, reducing manual processes by 60%"
+      "Managed AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime",
+      "Refactored Terraform modules and CloudFormation stacks, reducing infrastructure provisioning time by 50%",
+      "Automated CI/CD pipelines with Jenkins, GitHub Actions and GitLab CI, tripling deployment frequency",
+      "Reduced MTTR by 35% through proactive incident management and root cause analysis"
     ],
     metrics: [
       { label: "Uptime", value: 99.9, unit: "%" },
@@ -156,11 +155,11 @@ export const experience: ExperienceRole[] = [
     endDate: "2021-05",
     current: false,
     location: "Remote, UK",
-    description: "Provisioned and maintained cloud environments with Terraform and Ansible whilst automating microservices pipelines to speed releases.",
+    description: "Automated infrastructure provisioning with Terraform and Ansible and built CI/CD pipelines for microservices, taking releases from hours to minutes.",
     achievements: [
-      "Ensured development and production parity using Terraform and Ansible",
-      "Automated build/test/deploy pipelines for microservices, taking releases from hours to minutes",
-      "Managed MinIO object storage within Kubernetes clusters, improving data availability and backups"
+      "Automated infrastructure provisioning with Terraform and Ansible, keeping development and production in parity",
+      "Built CI/CD pipelines for microservices, reducing release times from hours to minutes",
+      "Managed MinIO object storage within Kubernetes, improving data reliability and backup efficiency"
     ],
     metrics: [
       { label: "Release Time", value: "minutes", improvement: "from hours" }
@@ -188,11 +187,10 @@ export const experience: ExperienceRole[] = [
     endDate: "2021-01",
     current: false,
     location: "Remote, UK",
-    description: "Automated secure AWS networking and standardised environment provisioning to improve scalability and onboarding.",
+    description: "Automated AWS networking with Terraform and containerised core services, cutting environment setup time by 80%.",
     achievements: [
-      "Automated AWS VPC, subnets, and firewall rules using Terraform, reducing setup times by 80%",
-      "Containerised services with Docker and deployed to Kubernetes, improving scalability and reducing overhead",
-      "Standardised Ansible-based environment setups, cutting configuration errors by 50% and speeding onboarding"
+      "Automated AWS networking with Terraform, reducing environment setup time by 80%",
+      "Containerised core services with Docker and Kubernetes, and standardised Ansible configurations, cutting configuration errors by 50%"
     ],
     metrics: [
       { label: "Environment Setup Time", value: 80, unit: "%", improvement: "reduction" },
@@ -212,4 +210,9 @@ export const experience: ExperienceRole[] = [
       "Secure Provisioning"
     ]
   }
+];
+
+export const education = [
+  "BSc Computer Science (Hons), University of Kent",
+  "AWS Certified Solutions Architect – Associate",
 ];
