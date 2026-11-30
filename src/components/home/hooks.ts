@@ -87,6 +87,28 @@ export function monthsBetween(start: string, end?: string) {
   return (ey - sy) * 12 + (em - sm) + 1;
 }
 
+/**
+ * Length of a role. Past roles (month ranges from the CV) count both end months, like a CV:
+ * Mar 2021 - May 2021 = 3 mo. The current role counts whole months from the exact start day
+ * to `now`, so 12 Jan 2026 to 30 Nov 2026 = 10 mo.
+ */
+export function roleMonths(start: string, end: string | undefined, now: Date) {
+  if (end) return monthsBetween(start, end);
+  const [sy, sm, sd = 1] = start.split("-").map(Number);
+  let months = (now.getFullYear() - sy) * 12 + (now.getMonth() + 1 - sm);
+  if (now.getDate() < sd) months -= 1;
+  return Math.max(0, months);
+}
+
+/** Role length as text. A current role is computed in the visitor's browser, so it never goes stale. */
+export function useRoleDuration(start: string, end?: string) {
+  const now = useNow(60 * 60 * 1000);
+  if (end) return formatMonths(roleMonths(start, end, new Date()));
+  if (!now) return "";
+  const months = roleMonths(start, end, now);
+  return months < 1 ? "less than 1 mo" : formatMonths(months);
+}
+
 export function formatMonths(months: number) {
   const y = Math.floor(months / 12), m = months % 12;
   return [y ? `${y} yr` : "", m ? `${m} mo` : ""].filter(Boolean).join(" ") || "1 mo";

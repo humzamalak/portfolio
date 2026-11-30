@@ -9,7 +9,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { HomeData } from "@/data/home";
 import { CookieSettingsButton } from "@/components/consent";
 import { ContactForm } from "./contact-form";
-import { formatMonths, monthsBetween, monthYear, useCountUp, useInView, usePageBackground, useReducedMotion } from "./hooks";
+import { useRoleDuration, monthYear, useCountUp, useInView, usePageBackground, useReducedMotion } from "./hooks";
 import s from "./v3-queue.module.css";
 
 const COLS = 16, ROWS = 6, NODES = COLS * ROWS;
@@ -148,13 +148,14 @@ function QueueRow({ item, index }: { item: HomeData["work"][number]; index: numb
 
 function Acct({ role }: { role: HomeData["roles"][number] }) {
   const [open, setOpen] = useState(false);
+  const duration = useRoleDuration(role.start, role.end);
   const panel = useId();
   return (
     <li className={s.acct} data-open={open || undefined}>
       <button type="button" className={s.acctHead} aria-expanded={role.achievements.length ? open : undefined} aria-controls={panel} onClick={() => setOpen(o => !o)} disabled={!role.achievements.length}>
         <span className={s.acctRole}><b>{role.role}</b><small>{role.company}</small></span>
         <span className={s.acctDates}>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"}</span>
-        <span className={s.acctElapsed}>{formatMonths(monthsBetween(role.start, role.end))}</span>
+        <span className={s.acctElapsed}>{duration}</span>
         <span className={s.acctState} data-running={!role.end || undefined}>{role.end ? "COMPLETED" : "RUNNING"}</span>
       </button>
       <div className={s.acctPanel} id={panel} inert={!open || undefined}>

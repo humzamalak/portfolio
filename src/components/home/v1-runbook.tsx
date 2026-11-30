@@ -11,7 +11,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { HomeData } from "@/data/home";
 import { CookieSettingsButton } from "@/components/consent";
 import { ContactForm } from "./contact-form";
-import { formatMonths, monthsBetween, monthYear, useCountUp, useInView, useNow, usePageBackground, ukTime } from "./hooks";
+import { useRoleDuration, monthYear, useCountUp, useInView, useNow, usePageBackground, ukTime } from "./hooks";
 import s from "./v1-runbook.module.css";
 
 const SECTIONS = [
@@ -114,12 +114,13 @@ function Procedure({ item, index }: { item: HomeData["work"][number]; index: num
 
 function Role({ role }: { role: HomeData["roles"][number] }) {
   const [open, setOpen] = useState(false);
+  const duration = useRoleDuration(role.start, role.end);
   const panel = useId();
   return (
     <li className={s.role}>
       <div className={s.roleDate}>
         <span>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"}</span>
-        <small>{formatMonths(monthsBetween(role.start, role.end))}</small>
+        <small>{duration}</small>
       </div>
       <div className={s.roleMain}>
         <h3>{role.role}</h3>

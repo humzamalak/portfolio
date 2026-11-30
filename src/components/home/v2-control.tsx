@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { HomeData, WorkItem } from "@/data/home";
 import { CookieSettingsButton } from "@/components/consent";
 import { ContactForm } from "./contact-form";
-import { formatMonths, monthsBetween, monthYear, useCountUp, useEdgeTrace, useInView, useNow, usePageBackground, ukTime } from "./hooks";
+import { monthsBetween, useRoleDuration, monthYear, useCountUp, useEdgeTrace, useInView, useNow, usePageBackground, ukTime } from "./hooks";
 import s from "./v2-control.module.css";
 
 const noSubscribe = () => () => {};
@@ -65,6 +65,7 @@ function Gantt({ roles }: { roles: HomeData["roles"] }) {
   const firstYear = Number(start.slice(0, 4));
   const years = Array.from({ length: new Date().getFullYear() - firstYear + 1 }, (_, i) => firstYear + i);
   const role = roles[selected];
+  const duration = useRoleDuration(role?.start ?? "2020-11", role?.end);
   return (
     <div className={s.gantt}>
       <div className={s.ganttChart}>
@@ -91,7 +92,7 @@ function Gantt({ roles }: { roles: HomeData["roles"] }) {
       </div>
       {role && (
         <div className={s.ganttDetail} aria-live="polite">
-          <p className={s.tileLabel}>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"} · {formatMonths(monthsBetween(role.start, role.end))}</p>
+          <p className={s.tileLabel}>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"} · {duration}</p>
           <h3>{role.role}</h3>
           <p className={s.ganttCo}>{role.company}{role.location ? ` · ${role.location}` : ""}</p>
           <p>{role.summary}</p>
