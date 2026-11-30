@@ -17,6 +17,8 @@ export type WorkItem = {
   external: boolean;
   lesson?: { title: string; body: string };
   problem?: string;
+  flow?: { label: string; items: string[] }[];
+  stack?: string[];
 };
 
 export type RoleItem = { id: string; role: string; company: string; location?: string; start: string; end?: string; summary: string; achievements: string[]; highlights: string[] };
@@ -75,6 +77,8 @@ export function buildHomeData(notes: HomeNote[]): HomeData {
         external: !study,
         lesson: study?.lesson,
         problem: study?.problem,
+        flow: study?.flow,
+        stack: study?.stack,
       };
     }),
     roles: experience.map(role => ({ id: role.id, role: role.role, company: role.company, location: role.location, start: role.startDate, end: role.endDate, summary: role.description, achievements: role.achievements, highlights: role.highlights })),

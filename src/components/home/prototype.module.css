@@ -18,4 +18,4 @@
 .option[aria-current="page"] kbd, .option[aria-pressed="true"] kbd { background: rgb(0 0 0 / 0.08); }
 @media (hover: hover) and (pointer: fine) { .option:not([aria-current="page"]):not([aria-pressed="true"]):hover { background: rgb(255 255 255 / 0.08); } }
 .option:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 1px; }
-@media (max-width: 640px) { .option span { display: none; } .option[aria-current="page"] span { display: inline; } }
+@media (max-width: 1280px) { .option span { display: none; } .option[aria-current="page"] span { display: inline; } }

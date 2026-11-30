@@ -5,7 +5,7 @@ import { buildHomeData } from "@/data/home";
 import { getPublishedNotes } from "@/lib/notes";
 
 // Temporary: one full-size route per home page version, for choosing by feel. Not indexed.
-const IDS = ["1", "2", "3"];
+const IDS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
 type Params = { params: Promise<{ v: string }> };
 
 export const dynamicParams = false;

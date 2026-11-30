@@ -1,7 +1,7 @@
 "use client";
 
 // Version picker for /prototype/<n>/ (the guide's "/prototype" step): each version renders
-// full size on its own route, keys 1-3 switch, R replays the entry motion, W swaps in
+// full size on its own route, keys 1-9 and 0 (for 10) switch, R replays the entry motion, W swaps in
 // worst-case data, H hides the bar. Remove this file and app/prototype once a version is picked.
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,12 +10,26 @@ import { worstCase } from "@/data/home";
 import Runbook from "@/components/home/v1-runbook";
 import ControlRoom from "@/components/home/v2-control";
 import JobQueue from "@/components/home/v3-queue";
+import StatusPage from "@/components/home/v4-status";
+import Blueprint from "@/components/home/v5-blueprint";
+import GitLog from "@/components/home/v6-gitlog";
+import Swiss from "@/components/home/v7-swiss";
+import Pipeline from "@/components/home/v8-pipeline";
+import Terraform from "@/components/home/v9-terraform";
+import Shell from "@/components/home/v10-shell";
 import styles from "./prototype.module.css";
 
 export const VERSIONS = [
   { id: "1", name: "Runbook", Component: Runbook },
   { id: "2", name: "Control room", Component: ControlRoom },
   { id: "3", name: "Job queue", Component: JobQueue },
+  { id: "4", name: "Status page", Component: StatusPage },
+  { id: "5", name: "Blueprint", Component: Blueprint },
+  { id: "6", name: "Git log", Component: GitLog },
+  { id: "7", name: "Swiss poster", Component: Swiss },
+  { id: "8", name: "Pipeline", Component: Pipeline },
+  { id: "9", name: "Terraform plan", Component: Terraform },
+  { id: "10", name: "Shell", Component: Shell },
 ];
 
 // Kept in module scope so the W toggle survives switching versions (client navigation).
@@ -37,7 +51,8 @@ export default function PrototypeView({ data, version }: { data: HomeData; versi
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || typing(event.target)) return;
-      const key = event.key.toLowerCase();
+      const pressed = event.key.toLowerCase();
+      const key = pressed === "0" ? "10" : pressed;
       if (VERSIONS.some(v => v.id === key)) router.push(`/prototype/${key}/`, { scroll: false });
       else if (key === "r") { setReplay(n => n + 1); window.scrollTo({ top: 0 }); }
       else if (key === "w") setWorst(w => !w);
@@ -56,7 +71,7 @@ export default function PrototypeView({ data, version }: { data: HomeData; versi
           <span className={styles.tag}>Prototype</span>
           {VERSIONS.map(v => (
             <button key={v.id} type="button" className={styles.option} aria-current={v.id === current.id ? "page" : undefined} onClick={() => router.push(`/prototype/${v.id}/`, { scroll: false })}>
-              <kbd>{v.id}</kbd><span>{v.name}</span>
+              <kbd>{v.id === "10" ? "0" : v.id}</kbd><span>{v.name}</span>
             </button>
           ))}
           <span className={styles.sep} aria-hidden="true" />
