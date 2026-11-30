@@ -191,9 +191,9 @@ export default function JobQueue({ data }: { data: HomeData }) {
       <header className={s.top}>
         <Link href="/" className={s.prompt}>humza@login01<span>:~$</span></Link>
         <nav aria-label="Main">
-          <a href="#queue">squeue</a>
-          <a href="#sacct">sacct</a>
-          <a className={s.topCta} href="#sbatch">sbatch</a>
+          <a href="#work">squeue</a>
+          <a href="#experience">sacct</a>
+          <a className={s.topCta} href="#contact">sbatch</a>
         </nav>
       </header>
 
@@ -204,7 +204,7 @@ export default function JobQueue({ data }: { data: HomeData }) {
             <h1 id="q-title" className={s.name}><span>{first}</span><span>{last}</span></h1>
             <p className={s.lede}>{data.intro}</p>
             <div className={s.heroActions}>
-              <a className={s.btnY} href="#queue">See the queue ↓</a>
+              <a className={s.btnY} href="#work">See the queue ↓</a>
               <a className={s.linkW} href={`mailto:${data.email}`}>{data.email}</a>
             </div>
           </div>
@@ -216,7 +216,7 @@ export default function JobQueue({ data }: { data: HomeData }) {
           <ul>{data.now.map(n => <li key={n}>{n}</li>)}</ul>
         </section>
 
-        <section id="queue" className={s.queue} aria-labelledby="q-queue">
+        <section id="work" className={s.queue} aria-labelledby="q-queue">
           <div className={s.secHead}>
             <p className={s.cmd}>$ squeue -u humza --format=work</p>
             <h2 id="q-queue" className={s.h2}>Selected work</h2>
@@ -230,7 +230,7 @@ export default function JobQueue({ data }: { data: HomeData }) {
           {data.metrics.map(m => <BigMetric key={m.label} m={m} />)}
         </section>
 
-        <section id="sacct" className={s.sacct} aria-labelledby="q-sacct">
+        <section id="experience" className={s.sacct} aria-labelledby="q-sacct">
           <div className={s.secHead}>
             <p className={s.cmd}>$ sacct -u humza --starttime=2020-11-01</p>
             <h2 id="q-sacct" className={s.h2}>Experience</h2>
@@ -243,7 +243,7 @@ export default function JobQueue({ data }: { data: HomeData }) {
           <p className={s.edu}>{data.education.join(" · ")}</p>
         </section>
 
-        <section id="sbatch" className={s.contact} aria-labelledby="q-contact">
+        <section id="contact" className={s.contact} aria-labelledby="q-contact">
           <div className={s.secHead}>
             <p className={s.cmd}>$ cat contact.sh</p>
             <h2 id="q-contact" className={s.h2}>Submit a job to me</h2>

@@ -17,10 +17,10 @@ import s from "./v1-runbook.module.css";
 const SECTIONS = [
   { id: "summary", label: "Summary" },
   { id: "principle", label: "Operating principle" },
-  { id: "procedures", label: "Procedures" },
+  { id: "work", label: "Procedures" },
   { id: "outcomes", label: "Measured outcomes" },
-  { id: "changelog", label: "Change log" },
-  { id: "escalation", label: "Escalation" },
+  { id: "experience", label: "Change log" },
+  { id: "contact", label: "Escalation" },
 ];
 
 function useActiveSection(ids: string[]) {
@@ -155,10 +155,10 @@ export default function Runbook({ data }: { data: HomeData }) {
       <header className={s.header}>
         <Link href="/" className={s.mark}>Humza Malak<span>runbook</span></Link>
         <nav aria-label="Main" className={s.headerNav}>
-          <a href="#procedures">Work</a>
-          <a href="#changelog">Experience</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
           <a href={data.github} target="_blank" rel="me noopener noreferrer">GitHub</a>
-          <a className={s.headerCta} href="#escalation">Contact</a>
+          <a className={s.headerCta} href="#contact">Contact</a>
         </nav>
       </header>
 
@@ -192,7 +192,7 @@ export default function Runbook({ data }: { data: HomeData }) {
               I&apos;m Humza. I build the compute that researchers run on: a new HPC system, cloud-based HPC<Footnote n={1}>Fabian, LSE&apos;s cloud-based HPC service: operations, capacity, software environments and debugging of user jobs.</Footnote> and the RONIN research cloud<Footnote n={2}>RONIN on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets.</Footnote> at LSE, after 4+ years as a DevOps engineer on AWS and Kubernetes.
             </p>
             <div className={s.heroActions}>
-              <a className={s.btn} href="#procedures">Read the procedures <span aria-hidden="true">↓</span></a>
+              <a className={s.btn} href="#work">Read the procedures <span aria-hidden="true">↓</span></a>
               <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>
             </div>
             <div className={s.now}>
@@ -210,7 +210,7 @@ export default function Runbook({ data }: { data: HomeData }) {
             </ol>
           </Reveal>
 
-          <section id="procedures" className={s.section} aria-labelledby="rb-proc">
+          <section id="work" className={s.section} aria-labelledby="rb-proc">
             <p className={s.kicker}>02 · Procedures</p>
             <h2 id="rb-proc" className={s.h2}>Selected work, with what <em>broke</em>.</h2>
             <p className={s.body}>Each one opens to the problem and the failure I learned from. The case studies have the full detail.</p>
@@ -224,14 +224,14 @@ export default function Runbook({ data }: { data: HomeData }) {
             <div ref={metricsRef} className={s.metrics}>{data.metrics.map(m => <Metric key={m.label} m={m} start={metricsIn} />)}</div>
           </section>
 
-          <section id="changelog" className={s.section} aria-labelledby="rb-log">
+          <section id="experience" className={s.section} aria-labelledby="rb-log">
             <p className={s.kicker}>04 · Change log</p>
             <h2 id="rb-log" className={s.h2}>Where I have <em>worked</em>.</h2>
             <ol className={s.roles}>{data.roles.map(r => <Role key={r.id} role={r} />)}</ol>
             <div className={s.edu}><p className={s.kicker}>Education &amp; certifications</p><ul>{data.education.map(e => <li key={e}>{e}</li>)}</ul></div>
           </section>
 
-          <section id="escalation" className={`${s.section} ${s.contact}`} aria-labelledby="rb-esc">
+          <section id="contact" className={`${s.section} ${s.contact}`} aria-labelledby="rb-esc">
             <p className={s.kicker}>05 · Escalation</p>
             <h2 id="rb-esc" className={s.h2}>Have a system that needs <em>calm</em>?</h2>
             <p className={s.body}>Tell me where the friction is. I&apos;ll reply with a clear next step, not a sales funnel.</p>

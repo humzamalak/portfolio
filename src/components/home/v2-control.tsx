@@ -187,7 +187,7 @@ export default function ControlRoom({ data }: { data: HomeData }) {
 
   const commands: Command[] = [
     { id: "work", label: "Go to work", hint: "Section", run: () => go("work") },
-    { id: "timeline", label: "Go to experience", hint: "Section", run: () => go("timeline") },
+    { id: "experience", label: "Go to experience", hint: "Section", run: () => go("experience") },
     { id: "contact", label: "Send a message", hint: "Section", run: () => go("contact") },
     { id: "email", label: "Copy email address", hint: data.email, run: () => navigator.clipboard?.writeText(data.email).then(() => notify("Email copied"), () => notify(data.email)) },
     ...data.work.map((w, i) => ({ id: `w${i}`, label: w.title, hint: w.external ? "GitHub" : "Case study", run: () => (w.external ? window.open(w.href, "_blank", "noopener") : router.push(w.href)) })),
@@ -281,7 +281,7 @@ export default function ControlRoom({ data }: { data: HomeData }) {
         ))}
         <div className={s.workAll}><Link className={s.link} href="/projects/">All projects and repos →</Link></div>
 
-        <Tile id="timeline" className={s.timeline} label="Experience">
+        <Tile id="experience" className={s.timeline} label="Experience">
           <div className={s.tileHead}><p className={s.tileLabel}>Experience · hover or tab through the bars</p></div>
           <Gantt roles={data.roles} />
           <div className={s.edu}>{data.education.map(e => <span key={e}>{e}</span>)}</div>
