@@ -1,8 +1,10 @@
-import HomePage from "./home-page";
+import Runbook from "@/components/home/v1-runbook";
+import { buildHomeData } from "@/data/home";
 import { getPublishedNotes } from "@/lib/notes";
 
-// Server wrapper: reads the published notes at build time and passes them to the client page.
+// Server wrapper: builds the home data at build time. The version shown here is a placeholder
+// until one of the /prototype/ versions is picked; then the others are deleted.
 export default function Page() {
   const notes = getPublishedNotes().map(({ slug, title, excerpt, category, readTime }) => ({ slug, title, excerpt, category, readTime }));
-  return <HomePage notes={notes} />;
+  return <Runbook data={buildHomeData(notes)} />;
 }
