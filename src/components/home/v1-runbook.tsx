@@ -1,0 +1,258 @@
+"use client";
+
+// Version 1, "Runbook": the page reads like a well-kept operations document.
+// Editorial serif headlines, a sticky index with scroll-spy, footnotes, expandable procedures.
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+import type { HomeData } from "@/data/home";
+import { CookieSettingsButton } from "@/components/consent";
+import { ContactForm } from "./contact-form";
+import { useRoleDuration, monthYear, useCountUp, useInView, useNow, usePageBackground, ukTime } from "./hooks";
+import s from "./v1-runbook.module.css";
+
+const SECTIONS = [
+  { id: "summary", label: "Summary" },
+  { id: "principle", label: "Operating principle" },
+  { id: "work", label: "Procedures" },
+  { id: "outcomes", label: "Measured outcomes" },
+  { id: "experience", label: "Change log" },
+  { id: "contact", label: "Escalation" },
+];
+
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let current = ids[0];
+      for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) current = id; }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = ids[ids.length - 1];
+      setActive(current);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, [ids]);
+  return active;
+}
+
+function Footnote({ n, children }: { n: number; children: React.ReactNode }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: PointerEvent | KeyboardEvent) => {
+      if (event instanceof KeyboardEvent ? event.key === "Escape" : !ref.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
+  }, [open]);
+  return (
+    <span ref={ref} className={s.fn} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button type="button" className={s.fnMark} aria-expanded={open} aria-describedby={id} onClick={() => setOpen(o => !o)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>{n}</button>
+      <span role="tooltip" id={id} className={s.fnBody} data-open={open || undefined}>{children}</span>
+    </span>
+  );
+}
+
+function Reveal({ children, className = "", as: Tag = "div", delay = 0, id }: { children: React.ReactNode; className?: string; as?: "div" | "section" | "li"; delay?: number; id?: string }) {
+  const [ref, inView] = useInView<HTMLDivElement>(0.15);
+  return <Tag ref={ref as never} id={id} className={`${s.reveal} ${className}`} data-in={inView || undefined} style={{ transitionDelay: inView ? `${delay}ms` : undefined }}>{children}</Tag>;
+}
+
+function Metric({ m, start }: { m: HomeData["metrics"][number]; start: boolean }) {
+  const value = useCountUp(m.value, start);
+  return (
+    <div className={s.metric}>
+      <strong>{value.toLocaleString("en-GB", { minimumFractionDigits: m.decimals, maximumFractionDigits: m.decimals })}<span>{m.suffix}</span></strong>
+      <p>{m.label}</p>
+      <small>{m.source}</small>
+    </div>
+  );
+}
+
+function Procedure({ item, index }: { item: HomeData["work"][number]; index: number }) {
+  const [open, setOpen] = useState(false);
+  const panel = useId();
+  const hasDetail = !!(item.lesson || item.problem);
+  return (
+    <li className={s.proc} data-open={open || undefined}>
+      <button type="button" className={s.procHead} aria-expanded={hasDetail ? open : undefined} aria-controls={hasDetail ? panel : undefined} onClick={() => hasDetail && setOpen(o => !o)} disabled={!hasDetail} tabIndex={hasDetail ? 0 : -1}>
+        <span className={s.procNum}>P-{String(index + 1).padStart(2, "0")}</span>
+        <span className={s.procMain}>
+          <span className={s.procCat}>{item.category}</span>
+          <span className={s.procTitle}>{item.title}</span>
+          {item.description && <span className={s.procDesc}>{item.description}</span>}
+        </span>
+        {hasDetail && <span className={s.procToggle} aria-hidden="true" />}
+      </button>
+      <div className={s.procPanel} id={panel} role="region" aria-label={`${item.title}: details`} inert={!open || undefined}>
+        <div className={s.procPanelInner}>
+          {item.problem && <div><h4>Problem</h4><p>{item.problem}</p></div>}
+          {item.lesson && <div><h4>What went wrong: {item.lesson.title}</h4><p>{item.lesson.body}</p></div>}
+        </div>
+      </div>
+      <div className={s.procFoot}>
+        {item.tags.length > 0 && <ul className={s.tags}>{item.tags.map(t => <li key={t}>{t}</li>)}</ul>}
+        {item.external
+          ? <a className={s.procLink} href={item.href} target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
+          : <Link className={s.procLink} href={item.href}>Read the case study <span aria-hidden="true">→</span></Link>}
+      </div>
+    </li>
+  );
+}
+
+function Role({ role }: { role: HomeData["roles"][number] }) {
+  const [open, setOpen] = useState(false);
+  const duration = useRoleDuration(role.start, role.end);
+  const panel = useId();
+  return (
+    <li className={s.role}>
+      <div className={s.roleDate}>
+        <span>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"}</span>
+        <small>{duration}</small>
+      </div>
+      <div className={s.roleMain}>
+        <h3>{role.role}</h3>
+        <p className={s.roleCo}>{role.company}{role.location ? ` · ${role.location}` : ""}</p>
+        <p>{role.summary}</p>
+        {role.achievements.length > 0 && <>
+          <button type="button" className={s.roleMore} aria-expanded={open} aria-controls={panel} onClick={() => setOpen(o => !o)}>{open ? "Hide detail" : `Show detail (${role.achievements.length})`}</button>
+          <div className={s.rolePanel} id={panel} data-open={open || undefined} inert={!open || undefined}>
+            <ul>{role.achievements.map(a => <li key={a}>{a}</li>)}</ul>
+          </div>
+        </>}
+      </div>
+    </li>
+  );
+}
+
+const IDS = SECTIONS.map(x => x.id);
+
+export default function Runbook({ data }: { data: HomeData }) {
+  usePageBackground("#fbfbfa");
+  
+  const active = useActiveSection(IDS);
+  const now = useNow(1000);
+  const [metricsRef, metricsIn] = useInView<HTMLDivElement>(0.3);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { const id = requestAnimationFrame(() => setMounted(true)); return () => cancelAnimationFrame(id); }, []);
+  const activeIndex = Math.max(0, IDS.indexOf(active));
+  const reviewed = now ? now.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/London" }) : "";
+
+  return (
+    <div className={s.root} data-mounted={mounted || undefined}>
+      <a className={s.skip} href="#summary">Skip to content</a>
+      <header className={s.header}>
+        <Link href="/" className={s.mark}>Humza Malak<span>runbook</span></Link>
+        <nav aria-label="Main" className={s.headerNav}>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href={data.github} target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <a className={s.headerCta} href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <div className={s.layout}>
+        <aside className={s.rail} aria-label="On this page">
+          <p className={s.railLabel}>Contents</p>
+          <ol className={s.railList} style={{ "--active": activeIndex } as React.CSSProperties}>
+            <span className={s.railMarker} aria-hidden="true" />
+            {SECTIONS.map((x, i) => (
+              <li key={x.id}><a href={`#${x.id}`} aria-current={active === x.id ? "location" : undefined}><span>{String(i).padStart(2, "0")}</span>{x.label}</a></li>
+            ))}
+          </ol>
+        </aside>
+
+        <main className={s.main}>
+          <section id="summary" className={s.hero} aria-labelledby="rb-title">
+            <dl className={s.docMeta}>
+              <div><dt>Owner</dt><dd>{data.name}</dd></div>
+              <div><dt>Role</dt><dd>{data.role}</dd></div>
+              <div><dt>Status</dt><dd><i className={s.live} aria-hidden="true" />Active · at LSE</dd></div>
+              <div><dt>Local time</dt><dd className={s.tnum}>{ukTime(now)} UK</dd></div>
+              <div><dt>Last reviewed</dt><dd>{reviewed || "—"}</dd></div>
+            </dl>
+            <h1 id="rb-title" className={s.title}>
+              {["I", "keep", "research", "compute"].map((w, i) => <span key={w + i} className={s.word} style={{ transitionDelay: `${i * 40}ms` }}>{w} </span>)}
+              <span className={s.word} style={{ transitionDelay: "160ms" }}><em>boring</em>, </span>
+              <span className={s.word} style={{ transitionDelay: "200ms" }}>on </span>
+              <span className={s.word} style={{ transitionDelay: "240ms" }}>purpose.</span>
+            </h1>
+            <p className={s.lede}>
+              I&apos;m Humza. I build the compute that researchers run on: a new HPC system, cloud-based HPC<Footnote n={1}>Fabian, LSE&apos;s cloud-based HPC service: operations, capacity, software environments and debugging of user jobs.</Footnote> and the RONIN research cloud<Footnote n={2}>RONIN on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets.</Footnote> at LSE, after 4+ years as a DevOps engineer on AWS and Kubernetes.
+            </p>
+            <div className={s.heroActions}>
+              <a className={s.btn} href="#work">Read the procedures <span aria-hidden="true">↓</span></a>
+              <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>
+            </div>
+            <div className={s.now}>
+              <p className={s.kicker}>Current work</p>
+              <ul>{data.now.map(n => <li key={n}>{n}</li>)}</ul>
+              <p className={s.kicker} style={{ marginTop: 24 }}>Next</p>
+              <p className={s.goal}>{data.goal}</p>
+            </div>
+          </section>
+
+          <Reveal as="section" id="principle" className={s.section}>
+            <p className={s.kicker}>01 · Operating principle</p>
+            <h2 className={s.h2}>Good infrastructure should feel <em>unremarkable</em>.</h2>
+            <p className={s.body}>When releases are predictable and the signal is clear, teams get their attention back. I design the layers in between: foundations, delivery, runtime, and the feedback loop that keeps them healthy.</p>
+            <ol className={s.caps}>
+              {data.capabilities.map((c, i) => <li key={c.title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{c.title}</h3><p>{c.body}</p></li>)}
+            </ol>
+          </Reveal>
+
+          <section id="work" className={s.section} aria-labelledby="rb-proc">
+            <p className={s.kicker}>02 · Procedures</p>
+            <h2 id="rb-proc" className={s.h2}>Selected work, with what <em>broke</em>.</h2>
+            <p className={s.body}>Each one opens to the problem and the failure I learned from. The case studies have the full detail.</p>
+            <ol className={s.procs}>{data.work.map((w, i) => <Procedure key={w.title + i} item={w} index={i} />)}</ol>
+            <Link className={s.link} href="/projects/">All projects and repos →</Link>
+          </section>
+
+          <section id="outcomes" className={s.section} aria-labelledby="rb-out">
+            <p className={s.kicker}>03 · Measured outcomes</p>
+            <h2 id="rb-out" className={s.h2}>Numbers, with their <em>source</em>.</h2>
+            <div ref={metricsRef} className={s.metrics}>{data.metrics.map(m => <Metric key={m.label} m={m} start={metricsIn} />)}</div>
+          </section>
+
+          <section id="experience" className={s.section} aria-labelledby="rb-log">
+            <p className={s.kicker}>04 · Change log</p>
+            <h2 id="rb-log" className={s.h2}>Where I have <em>worked</em>.</h2>
+            <ol className={s.roles}>{data.roles.map(r => <Role key={r.id} role={r} />)}</ol>
+            <div className={s.edu}><p className={s.kicker}>Education &amp; certifications</p><ul>{data.education.map(e => <li key={e}>{e}</li>)}</ul></div>
+          </section>
+
+          <section id="contact" className={`${s.section} ${s.contact}`} aria-labelledby="rb-esc">
+            <p className={s.kicker}>05 · Escalation</p>
+            <h2 id="rb-esc" className={s.h2}>Have a system that needs <em>calm</em>?</h2>
+            <p className={s.body}>Tell me where the friction is. I&apos;ll reply with a clear next step, not a sales funnel.</p>
+            <ContactForm email={data.email} submit={<>Send message <span aria-hidden="true">→</span></>} placeholders={{ name: "Your name", email: "you@company.com", message: "A migration, a platform, a stubborn incident..." }} labels={{ message: "What are you working on?" }} classes={{ form: s.form, field: s.field, label: s.label, input: s.input, error: s.error, button: s.btn, alert: s.alert }} />
+          </section>
+        </main>
+      </div>
+
+      <footer className={s.footer}>
+        <span>© {new Date().getFullYear()} {data.name} · {data.place}</span>
+        <nav aria-label="Footer">
+          <a href={data.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+          <a href={data.github} target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <Link href="/privacy/">Privacy</Link>
+          <Link href="/terms/">Terms</Link>
+          <CookieSettingsButton />
+        </nav>
+      </footer>
+    </div>
+  );
+}
