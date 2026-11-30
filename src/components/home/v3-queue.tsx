@@ -214,6 +214,7 @@ export default function JobQueue({ data }: { data: HomeData }) {
         <section className={s.now} aria-label="Running now">
           <p className={s.kicker}>Running now at LSE</p>
           <ul>{data.now.map(n => <li key={n}>{n}</li>)}</ul>
+          <p className={s.goal}><b>PD</b> {data.goal}</p>
         </section>
 
         <section id="work" className={s.queue} aria-labelledby="q-queue">

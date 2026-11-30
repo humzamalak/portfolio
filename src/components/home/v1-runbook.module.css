@@ -67,6 +67,7 @@
 @media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: var(--accent); } }
 
 .kicker { font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 14px; }
+.goal { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 600px; }
 .now ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .now li { position: relative; padding-left: 18px; font-size: 15px; color: var(--ink-2); overflow-wrap: anywhere; }
 .now li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--accent); }

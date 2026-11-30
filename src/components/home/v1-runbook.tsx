@@ -198,6 +198,8 @@ export default function Runbook({ data }: { data: HomeData }) {
             <div className={s.now}>
               <p className={s.kicker}>Current work</p>
               <ul>{data.now.map(n => <li key={n}>{n}</li>)}</ul>
+              <p className={s.kicker} style={{ marginTop: 24 }}>Next</p>
+              <p className={s.goal}>{data.goal}</p>
             </div>
           </section>
 

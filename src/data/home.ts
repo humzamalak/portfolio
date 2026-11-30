@@ -32,6 +32,8 @@ export type HomeData = {
   github: string;
   linkedin: string;
   now: string[];
+  /** What he wants to do next, from the CV profile. */
+  goal: string;
   capabilities: { title: string; body: string }[];
   metrics: Metric[];
   work: WorkItem[];
@@ -51,6 +53,7 @@ export function buildHomeData(notes: HomeNote[]): HomeData {
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
     now: ["Building LSE's new HPC system", "Running Fabian, the cloud-based HPC service", "Managing the RONIN research cloud on AWS"],
+    goal: "Next, I want to apply this to empirical AI safety research: on-demand research infrastructure, data and environment pipelines, and the systems that make ML experiments fast, reproducible and debuggable.",
     capabilities: [
       { title: "Research computing", body: "HPC system build and operations, cloud-based HPC, RONIN, and support for research workloads." },
       { title: "Distributed systems", body: "Kubernetes, Docker, Helm, microservices, and multi-region, high-availability design on AWS." },
@@ -77,10 +80,13 @@ export function buildHomeData(notes: HomeNote[]): HomeData {
     roles: experience.map(role => ({ id: role.id, role: role.role, company: role.company, location: role.location, start: role.startDate, end: role.endDate, summary: role.description, achievements: role.achievements, highlights: role.highlights })),
     education,
     stack: [
-      { group: "Compute", items: ["HPC", "RONIN", "AWS", "EKS", "Kubernetes", "Docker"] },
-      { group: "Delivery", items: ["Terraform", "Ansible", "Helm", "Argo CD", "GitHub Actions", "Jenkins"] },
-      { group: "Observe", items: ["Prometheus", "Grafana", "ELK"] },
-      { group: "Code", items: ["Python", "Go", "Bash"] },
+      { group: "Programming", items: ["Python", "Go", "Bash"] },
+      { group: "HPC & research", items: ["HPC", "RONIN", "Fabian", "Scheduling"] },
+      { group: "Distributed systems", items: ["Kubernetes", "Docker", "Helm", "Microservices"] },
+      { group: "Cloud", items: ["AWS", "EC2", "S3", "IAM", "EKS", "CloudFormation"] },
+      { group: "Infrastructure as code", items: ["Terraform", "Ansible"] },
+      { group: "Observability", items: ["Prometheus", "Grafana", "ELK Stack"] },
+      { group: "CI/CD & security", items: ["GitHub Actions", "Jenkins", "GitLab CI", "Vault"] },
     ],
     notes,
   };

@@ -61,6 +61,8 @@
 .now .kicker { color: var(--black); margin: 0; font-weight: 700; }
 .now ul { display: flex; flex-wrap: wrap; gap: 6px 28px; list-style: none; margin: 0; padding: 0; font-weight: 600; min-width: 0; }
 .now li { overflow-wrap: anywhere; min-width: 0; }
+.now .goal { flex-basis: 100%; margin: 0; max-width: 900px; overflow-wrap: anywhere; }
+.now .goal b { color: rgb(0 0 0 / 0.5); }
 .now li::before { content: "R "; color: rgb(0 0 0 / 0.5); }
 
 .secHead { max-width: 1400px; margin: 0 auto 28px; }

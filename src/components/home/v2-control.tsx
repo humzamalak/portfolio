@@ -95,6 +95,7 @@ function Gantt({ roles }: { roles: HomeData["roles"] }) {
           <h3>{role.role}</h3>
           <p className={s.ganttCo}>{role.company}{role.location ? ` · ${role.location}` : ""}</p>
           <p>{role.summary}</p>
+          {role.achievements.length > 0 && <ul className={s.achievements}>{role.achievements.map(a => <li key={a}>{a}</li>)}</ul>}
           {role.highlights.length > 0 && <ul className={s.chips}>{role.highlights.slice(0, 5).map(h => <li key={h}>{h}</li>)}</ul>}
         </div>
       )}
@@ -241,6 +242,11 @@ export default function ControlRoom({ data }: { data: HomeData }) {
         <Tile className={s.now} label="Current work">
           <p className={s.tileLabel}><span className={s.pulse} aria-hidden="true" />Running now · LSE</p>
           <ul className={s.nowList}>{data.now.map(n => <li key={n}>{n}</li>)}</ul>
+        </Tile>
+
+        <Tile className={s.goalTile} label="Next">
+          <p className={s.tileLabel}>Next</p>
+          <p className={s.goalText}>{data.goal}</p>
         </Tile>
 
         <Tile className={s.edgeTile} label="This request">
