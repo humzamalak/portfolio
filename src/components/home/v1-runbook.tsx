@@ -292,7 +292,7 @@ export default function Runbook({ data }: { data: HomeData }) {
           <section id="contact" className={`${s.section} ${s.contact}`} aria-labelledby="rb-esc">
             <p className={s.kicker}>05 · Escalation</p>
             <h2 id="rb-esc" className={s.h2}>Need an engineer <em>in the room</em>?</h2>
-            <p className={s.body}>I&apos;m looking for forward deployed engineering roles: close to customers, hands on the code. Tell me about the team, the role or the problem, and I&apos;ll reply with a clear next step. Or email <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>.</p>
+            <p className={s.body}>I&apos;m looking for forward deployed engineering roles: close to customers, hands on the code. Tell me about the team, the role or the problem, and I&apos;ll reply with a clear next step.</p>
             <ContactForm email={data.email} submit={<>Send message <span aria-hidden="true">→</span></>} placeholders={{ name: "Your name", email: "you@company.com", message: "A role, a customer problem, a stubborn system..." }} labels={{ message: "What are you working on?" }} classes={{ form: s.form, field: s.field, label: s.label, input: s.input, error: s.error, button: s.btn, alert: s.alert }} />
           </section>
         </main>
