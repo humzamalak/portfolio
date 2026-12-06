@@ -27,11 +27,11 @@ export const experience: ExperienceRole[] = [
     role: "HPC & Research Cloud Engineer",
     startDate: "2025-01-12",
     current: true,
-    description: "Support 25 research groups: building LSE's new 12-node HPC cluster (NVIDIA H200 GPU and CPU nodes), running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
+    description: "Support 25 research groups: building LSE's new 12-node HPC cluster (NVIDIA H200 GPU and AMD EPYC CPU nodes), running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
     achievements: [
       "Support 25 research groups directly: match each group's workload to the right compute and storage, set up environments, and scale and troubleshoot their code",
       "Train researchers to use the HPC system and the research cloud",
-      "Building LSE's new High Performance Computing system end to end: a 12-node cluster of NVIDIA H200 GPU nodes and CPU nodes, from design, provisioning and configuration to testing and rollout to research users",
+      "Building LSE's new High Performance Computing system end to end: a 12-node cluster of NVIDIA H200 GPU nodes and AMD EPYC CPU nodes, from design, provisioning and configuration to testing and rollout to research users",
       "Run Fabian, LSE's cloud-based HPC system: operations, capacity, software environments, reliability and debugging of user jobs",
       "Manage the RONIN research cloud on AWS: on-demand machines and clusters for research groups, access control, and compute spend kept within project budgets",
       "Automate provisioning and maintenance in Python and infrastructure as code, so research environments are consistent, reproducible and quick to start"
