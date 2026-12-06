@@ -78,13 +78,32 @@ function Metric({ m, start }: { m: HomeData["metrics"][number]; start: boolean }
   );
 }
 
+// Details open on hover with a mouse; a click pins them open (and is the only way on touch).
+// Short delays stop rows flickering open while the pointer just passes over them.
+function useHoverOpen() {
+  const [hover, setHover] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const fine = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const open = hover || pinned;
+  return {
+    open,
+    toggle: () => { clearTimeout(timer.current); if (open) { setPinned(false); setHover(false); } else setPinned(true); },
+    hoverProps: {
+      onMouseEnter: () => { if (!fine()) return; clearTimeout(timer.current); timer.current = setTimeout(() => setHover(true), 150); },
+      onMouseLeave: () => { clearTimeout(timer.current); timer.current = setTimeout(() => setHover(false), 200); },
+    },
+  };
+}
+
 function Procedure({ item, index }: { item: HomeData["work"][number]; index: number }) {
-  const [open, setOpen] = useState(false);
+  const { open, toggle, hoverProps } = useHoverOpen();
   const panel = useId();
   const hasDetail = !!(item.lesson || item.problem);
   return (
-    <li id={`work-${index + 1}`} className={s.proc} data-open={open || undefined}>
-      <button type="button" className={s.procHead} aria-expanded={hasDetail ? open : undefined} aria-controls={hasDetail ? panel : undefined} onClick={() => hasDetail && setOpen(o => !o)} disabled={!hasDetail} tabIndex={hasDetail ? 0 : -1}>
+    <li id={`work-${index + 1}`} className={s.proc} data-open={open || undefined} {...(hasDetail ? hoverProps : {})}>
+      <button type="button" className={s.procHead} aria-expanded={hasDetail ? open : undefined} aria-controls={hasDetail ? panel : undefined} onClick={() => hasDetail && toggle()} disabled={!hasDetail} tabIndex={hasDetail ? 0 : -1}>
         <span className={s.procNum}>P-{String(index + 1).padStart(2, "0")}</span>
         <span className={s.procMain}>
           <span className={s.procCat}>{item.category}</span>
@@ -147,13 +166,13 @@ function ToolRow({ group, items, refs }: { group: string; items: string[]; refs:
 }
 
 function Role({ role, longest, shown }: { role: HomeData["roles"][number]; longest: number; shown: boolean }) {
-  const [open, setOpen] = useState(false);
+  const { open, toggle, hoverProps } = useHoverOpen();
   const duration = useRoleDuration(role.start, role.end);
   const now = useNow(60 * 60 * 1000);
   const months = role.end ? roleMonths(role.start, role.end, new Date()) : now ? roleMonths(role.start, undefined, now) : 0;
   const panel = useId();
   return (
-    <li id={`role-${role.id}`} className={s.role} data-current={!role.end || undefined}>
+    <li id={`role-${role.id}`} className={s.role} data-current={!role.end || undefined} {...(role.achievements.length > 0 ? hoverProps : {})}>
       <div className={s.roleDate}>
         <span>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"}</span>
         <small>{duration}</small>
@@ -165,7 +184,7 @@ function Role({ role, longest, shown }: { role: HomeData["roles"][number]; longe
         <p className={s.roleCo}>{role.company}{role.location ? ` · ${role.location}` : ""}</p>
         <p>{role.summary}</p>
         {role.achievements.length > 0 && <>
-          <button type="button" className={s.roleMore} aria-expanded={open} aria-controls={panel} onClick={() => setOpen(o => !o)}>{open ? "Hide detail" : `Show detail (${role.achievements.length})`}</button>
+          <button type="button" className={s.roleMore} aria-expanded={open} aria-controls={panel} onClick={toggle}>{open ? "Hide detail" : `Show detail (${role.achievements.length})`}</button>
           <div className={s.rolePanel} id={panel} data-open={open || undefined} inert={!open || undefined}>
             <ul>{role.achievements.map(a => <li key={a}>{a}</li>)}</ul>
           </div>
