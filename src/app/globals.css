@@ -54,7 +54,7 @@
 .site-nav a { transition: color 150ms ease-out; }
 .site-nav .nav-cta { color: var(--ink); border: 1px solid var(--ink); padding: 7px 12px; border-radius: 999px; transition: background-color 150ms ease-out, color 150ms ease-out; }
 @media (hover: hover) and (pointer: fine) { .site-nav a:not(.nav-cta):hover { color: var(--accent); } .site-nav .nav-cta:hover { background: var(--ink); color: var(--bg); } }
-@media (max-width: 640px) { .site-nav .nav-hide { display: none; } }
+@media (max-width: 900px) { .site-nav .nav-hide { display: none; } }
 /* Reading progress: a 2px accent line on the header's bottom edge, scaled with scroll (transform only). */
 .read-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
 .theme-toggle { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); transition: border-color 150ms ease-out, transform 150ms var(--ease-out); }

@@ -48,17 +48,17 @@ export type HomeData = {
 export function buildHomeData(notes: HomeNote[]): HomeData {
   return {
     name: "Humza Malak",
-    role: "Infrastructure & HPC engineer",
+    role: "Cloud & platform engineer",
     place: "London, UK",
-    intro: "I build the compute that researchers run on: a new HPC system, cloud-based HPC and the RONIN research cloud at LSE, after four years as a DevOps engineer on AWS and Kubernetes.",
+    intro: "I work alongside the people who use what I build, find the real problem, and ship it in their environment. Today that is researchers at LSE; before that, four years shipping AWS and Kubernetes platforms for consulting clients and product teams.",
     email: CONTACT_EMAIL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
-    now: ["Building LSE's new HPC system", "Running Fabian, the cloud-based HPC service", "Managing the RONIN research cloud on AWS"],
-    goal: "Next, I want to apply this to empirical AI safety research: on-demand research infrastructure, data and environment pipelines, and the systems that make ML experiments fast, reproducible and debuggable.",
+    now: ["Working with LSE researchers to get their workloads running", "Building LSE's new HPC system end to end", "Running the RONIN research cloud on AWS and keeping spend in budget"],
+    goal: "Next, I want a forward deployed engineering role: embedded with customers, scoping the real problem, and shipping working systems in their environment, from the first call to production.",
     capabilities: [
-      { title: "Research computing", body: "HPC system build and operations, cloud-based HPC, RONIN, and support for research workloads." },
-      { title: "Distributed systems", body: "Kubernetes, Docker, Helm, microservices, and multi-region, high-availability design on AWS." },
+      { title: "Embedded delivery", body: "Work directly with users and clients: scope the problem, build in their environment, hand over to their team, and own it to production." },
+      { title: "Cloud & platforms", body: "AWS, Kubernetes, Terraform and CI/CD, from a quick prototype to a multi-region production setup." },
       { title: "Automation & reliability", body: "Python, Terraform and Ansible, CI/CD, observability, and root-cause analysis." },
     ],
     metrics: [
@@ -85,7 +85,7 @@ export function buildHomeData(notes: HomeNote[]): HomeData {
     education,
     stack: [
       { group: "Programming", items: ["Python", "Go", "Bash"] },
-      { group: "HPC & research", items: ["HPC", "RONIN", "Fabian", "Scheduling"] },
+      { group: "Research computing", items: ["HPC", "RONIN", "Fabian", "Scheduling"] },
       { group: "Distributed systems", items: ["Kubernetes", "Docker", "Helm", "Microservices"] },
       { group: "Cloud", items: ["AWS", "EC2", "S3", "IAM", "EKS", "CloudFormation"] },
       { group: "Infrastructure as code", items: ["Terraform", "Ansible"] },

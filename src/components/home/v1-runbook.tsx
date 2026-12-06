@@ -172,17 +172,18 @@ export default function Runbook({ data }: { data: HomeData }) {
               <div><dt>Owner</dt><dd>{data.name}</dd></div>
               <div><dt>Role</dt><dd>{data.role}</dd></div>
               <div><dt>Status</dt><dd><i className={s.live} aria-hidden="true" />Active · at LSE</dd></div>
+              <div><dt>Open to</dt><dd>Forward deployed roles</dd></div>
               <div><dt>Local time</dt><dd className={s.tnum}>{ukTime(now)} UK</dd></div>
               <div><dt>Last reviewed</dt><dd>{reviewed || "—"}</dd></div>
             </dl>
             <h1 id="rb-title" className={s.title}>
-              {["I", "keep", "research", "compute"].map((w, i) => <span key={w + i} className={s.word} style={{ transitionDelay: `${i * 40}ms` }}>{w} </span>)}
-              <span className={s.word} style={{ transitionDelay: "160ms" }}><em className={s.scribble}>boring<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 40 4, 80 18, 120 9 S 180 6, 197 11" pathLength="1" /></svg></em>, </span>
-              <span className={s.word} style={{ transitionDelay: "200ms" }}>on </span>
-              <span className={s.word} style={{ transitionDelay: "240ms" }}>purpose.</span>
+              {["I", "build", "it"].map((w, i) => <span key={w + i} className={s.word} style={{ transitionDelay: `${i * 40}ms` }}>{w} </span>)}
+              <span className={s.word} style={{ transitionDelay: "120ms" }}><em className={s.scribble}>with<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 40 4, 80 18, 120 9 S 180 6, 197 11" pathLength="1" /></svg></em> </span>
+              {["you,", "then", "make", "it"].map((w, i) => <span key={w + i} className={s.word} style={{ transitionDelay: `${160 + i * 40}ms` }}>{w} </span>)}
+              <span className={s.word} style={{ transitionDelay: "320ms" }}>boring.</span>
             </h1>
             <p className={s.lede}>
-              I&apos;m Humza. I build the compute that researchers run on: a new HPC system, cloud-based HPC<Footnote n={1}>Fabian, LSE&apos;s cloud-based HPC service: operations, capacity, software environments and debugging of user jobs.</Footnote> and the RONIN research cloud<Footnote n={2}>RONIN on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets.</Footnote> at LSE, after four years as a DevOps engineer on AWS and Kubernetes.
+              I&apos;m Humza. I work alongside the people who use what I build, find the real problem, and ship it in their environment. Today that&apos;s researchers at LSE, where I run their HPC and research cloud<Footnote n={1}>A new HPC system, the cloud-based HPC service Fabian, and the RONIN research cloud on AWS. I match each research group&apos;s workload to the right compute and fix their jobs when they break.</Footnote>. Before that, four years shipping AWS and Kubernetes platforms for consulting clients and product teams<Footnote n={2}>PA Consulting: customer-facing apps for 10,000+ concurrent users at 99.9% uptime. Enterprise Architecture Solutions: a legacy monolith moved to Kubernetes, with deployment time cut by 60%.</Footnote>.
             </p>
             <div className={s.heroActions}>
               <a className={s.btn} href="#work">Read the procedures <span aria-hidden="true">↓</span></a>
@@ -200,7 +201,7 @@ export default function Runbook({ data }: { data: HomeData }) {
           <Reveal as="section" id="principle" className={s.section}>
             <p className={s.kicker}>01 · Operating principle</p>
             <h2 className={s.h2}>Good infrastructure should feel <em>unremarkable</em>.</h2>
-            <p className={s.body}>When jobs start on time, environments match and the signal is clear, researchers and engineers get their attention back for the work that matters. I build the layers in between: compute, delivery, runtime, and the feedback loop that keeps them healthy.</p>
+            <p className={s.body}>When the people who depend on a system can stop thinking about it, they get their attention back for their own work. I get close to them, find the real problem, and build the layers in between: compute, delivery, runtime, and the feedback loop that keeps them healthy.</p>
             <ol className={s.caps}>
               {data.capabilities.map((c, i) => <li key={c.title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{c.title}</h3><p>{c.body}</p></li>)}
             </ol>
@@ -230,14 +231,14 @@ export default function Runbook({ data }: { data: HomeData }) {
             <p className={s.kicker}>04 · Change log</p>
             <h2 id="rb-log" className={s.h2}>Where I have <em>worked</em>.</h2>
             <ol ref={rolesRef} className={s.roles}>{data.roles.map(r => <Role key={r.id} role={r} longest={longest} shown={rolesIn} />)}</ol>
-            <div className={s.edu}><p className={s.kicker}>Education &amp; certifications</p><ul>{data.education.map(e => <li key={e}>{e}</li>)}</ul></div>
+            <div className={s.edu}><p className={s.kicker}>Education</p><ul>{data.education.map(e => <li key={e}>{e}</li>)}</ul></div>
           </section>
 
           <section id="contact" className={`${s.section} ${s.contact}`} aria-labelledby="rb-esc">
             <p className={s.kicker}>05 · Escalation</p>
-            <h2 id="rb-esc" className={s.h2}>Building research <em>infrastructure</em>?</h2>
-            <p className={s.body}>I&apos;m interested in research infrastructure work, especially for AI safety teams. Tell me about the team, the role or the system, and I&apos;ll reply with a clear next step. Or email <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>.</p>
-            <ContactForm email={data.email} submit={<>Send message <span aria-hidden="true">→</span></>} placeholders={{ name: "Your name", email: "you@company.com", message: "A role, a research platform, a stubborn cluster..." }} labels={{ message: "What are you working on?" }} classes={{ form: s.form, field: s.field, label: s.label, input: s.input, error: s.error, button: s.btn, alert: s.alert }} />
+            <h2 id="rb-esc" className={s.h2}>Need an engineer <em>in the room</em>?</h2>
+            <p className={s.body}>I&apos;m looking for forward deployed engineering roles: close to customers, hands on the code. Tell me about the team, the role or the problem, and I&apos;ll reply with a clear next step. Or email <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>.</p>
+            <ContactForm email={data.email} submit={<>Send message <span aria-hidden="true">→</span></>} placeholders={{ name: "Your name", email: "you@company.com", message: "A role, a customer problem, a stubborn system..." }} labels={{ message: "What are you working on?" }} classes={{ form: s.form, field: s.field, label: s.label, input: s.input, error: s.error, button: s.btn, alert: s.alert }} />
           </section>
         </main>
       </div>

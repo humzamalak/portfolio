@@ -25,7 +25,7 @@ export const experience: ExperienceRole[] = [
     id: "hpc-lse-2025",
     company: "London School of Economics and Political Science (LSE)",
     role: "HPC & Research Cloud Engineer",
-    startDate: "2026-01-12",
+    startDate: "2025-01-12",
     current: true,
     description: "Building LSE's new High Performance Computing system, running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
     achievements: [
@@ -214,5 +214,4 @@ export const experience: ExperienceRole[] = [
 
 export const education = [
   "BSc Computer Science (Hons), University of Kent",
-  "AWS Certified Solutions Architect – Associate",
 ];

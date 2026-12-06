@@ -7,9 +7,9 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { ConsentBanner } from "@/components/consent";
 
-const title = "Humza Malak — Infrastructure & HPC Engineer";
-const description = "Humza Malak builds and runs the compute that researchers run on: HPC, research cloud, AWS and Kubernetes.";
-const socialDescription = "Infrastructure and HPC engineer. Research computing, distributed systems, automation.";
+const title = "Humza Malak — Cloud & Platform Engineer";
+const description = "Humza Malak works alongside the people who use his systems and ships them in their environment: AWS, Kubernetes, Terraform, Python and research computing.";
+const socialDescription = "Cloud and platform engineer, looking for forward deployed engineering roles.";
 const ogImage = { url: "/og-image.jpg", width: 1200, height: 630, alt: title };
 
 export const metadata: Metadata = {
@@ -35,12 +35,12 @@ const PERSON = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Humza Malak",
-  jobTitle: "Infrastructure & HPC Engineer",
+  jobTitle: "Cloud & Platform Engineer",
   worksFor: { "@type": "Organization", name: "London School of Economics and Political Science" },
   address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
   url: "https://humzamalak.dev",
-  sameAs: ["https://github.com/humzamalak", "https://www.linkedin.com/in/humza-m-64607514b/"],
-  knowsAbout: ["High Performance Computing", "Research computing", "AWS", "Kubernetes", "Terraform", "Python"],
+  sameAs: ["https://github.com/humzamalak", "https://medium.com/@humzatmalak", "https://www.linkedin.com/in/humza-m-64607514b/"],
+  knowsAbout: ["Forward deployed engineering", "AWS", "Kubernetes", "Terraform", "Python", "CI/CD", "High Performance Computing"],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
