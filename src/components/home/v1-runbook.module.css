@@ -1,38 +1,11 @@
 /* Version 1 · Runbook. Motion rules: see DESIGN.md. */
-.root {
-  --bg: #fbfbfa; --ink: #0e0f12; --ink-2: #4a4d55; --muted: #80838b; --line: #e4e4e0; --soft: #f1f1ee;
-  --accent: #2f45ff; --accent-soft: #e8ebff; --ok: #12a150;
-  --serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --gutter: clamp(16px, 4vw, 48px);
-  background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--sans); min-height: 100vh;
-  font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased;
-}
-.root :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.root ::selection { background: var(--accent); color: #fff; }
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--ink); color: #fff; padding: 8px 12px; }
-
-.header {
-  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 14px var(--gutter); background: rgb(251 251 250 / 0.86); backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.mark { font: 400 22px/1 var(--serif); letter-spacing: -0.01em; white-space: nowrap; }
-.mark span { font: 500 10px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-left: 10px; vertical-align: 3px; }
-.headerNav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); font-size: 14px; color: var(--ink-2); }
-.headerNav a { transition: color 150ms ease-out; }
-.headerCta { color: var(--ink); border: 1px solid var(--ink); padding: 7px 12px; border-radius: 999px; }
-@media (hover: hover) and (pointer: fine) { .headerNav a:not(.headerCta):hover { color: var(--accent); } .headerCta:hover { background: var(--ink); color: var(--bg); } }
-.headerCta { transition: background-color 150ms ease-out, color 150ms ease-out; }
-@media (max-width: 560px) { .headerNav a:not(.headerCta) { display: none; } }
+/* Tokens (--bg, --ink, --accent ...) are defined in app/globals.css for light and dark. */
+.root { background: var(--bg); color: var(--ink); min-height: 100vh; }
 
 .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding: 0 var(--gutter); max-width: 1240px; margin: 0 auto; }
 @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } }
 
-.rail { position: sticky; top: 92px; align-self: start; padding-top: 72px; }
+.rail { position: sticky; top: 72px; align-self: start; padding-top: 72px; }
 .railLabel { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 16px; }
 .railList { position: relative; list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); }
 .railList li a { display: flex; gap: 10px; height: 34px; align-items: center; font-size: 14px; color: var(--muted); transition: color 150ms ease-out; }
@@ -62,7 +35,7 @@
 .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); border: 0; padding: 12px 18px; border-radius: 999px; font: 500 15px/1 var(--sans); cursor: pointer; transition: transform 150ms var(--ease-out), background-color 150ms ease-out; }
 .btn:active { transform: scale(0.97); }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
-@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--accent); } }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--accent); color: #fff; } }
 .link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; text-decoration-thickness: 1.5px; transition: text-decoration-color 150ms ease-out; overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: var(--accent); } }
 
@@ -77,7 +50,7 @@
 .fnMark { font: 600 10px/1 var(--mono); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 4px; padding: 2px 4px; margin-left: 2px; vertical-align: super; cursor: help; }
 .fnBody {
   position: absolute; left: 50%; bottom: calc(100% + 10px); width: min(280px, 78vw); z-index: 5;
-  background: var(--ink); color: #f4f4f5; font-size: 13px; line-height: 1.5; padding: 10px 12px; border-radius: 8px;
+  background: var(--tip-bg); color: var(--tip-ink); font-size: 13px; line-height: 1.5; padding: 10px 12px; border-radius: 8px;
   opacity: 0; transform: translateX(-50%) scale(0.96); transform-origin: 50% 100%; pointer-events: none;
   transition: opacity 150ms ease-out, transform 150ms var(--ease-out);
 }
@@ -132,6 +105,8 @@
 .metric { border-top: 2px solid var(--ink); padding-top: 14px; min-width: 0; }
 .metric strong { display: block; font: 400 clamp(52px, 7vw, 76px)/1 var(--serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .metric strong span { color: var(--accent); }
+.metric strong b { font-weight: inherit; }
+.printOnly { display: none; }
 .metric p { margin: 8px 0 4px; font-weight: 500; }
 .metric small { font: 500 11px/1.4 var(--mono); color: var(--muted); }
 
@@ -158,21 +133,64 @@
 .form { display: grid; gap: 18px; max-width: 560px; }
 .field { display: grid; gap: 6px; min-width: 0; }
 .label { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
-.input { font: 400 16px/1.5 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; resize: vertical; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; width: 100%; box-sizing: border-box; }
-.input::placeholder { color: #a3a5ab; }
+.input { font: 400 16px/1.5 var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; resize: vertical; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; width: 100%; box-sizing: border-box; }
+.input::placeholder { color: var(--muted); }
 .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.input[aria-invalid] { border-color: #d93025; }
-.error { color: #c5221f; font-size: 13px; }
-.alert { margin: 0; color: #c5221f; font-size: 14px; min-height: 1px; }
+.input[aria-invalid] { border-color: var(--danger); }
+.error { color: var(--danger); font-size: 13px; }
+.alert { margin: 0; color: var(--danger); font-size: 14px; min-height: 1px; }
 .form .btn { justify-self: start; }
 
-.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 28px var(--gutter) 96px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-.footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.footer nav button { all: unset; cursor: pointer; }
-@media (hover: hover) and (pointer: fine) { .footer a:hover, .footer nav button:hover { color: var(--ink); } }
+
+/* Hand-drawn underline under "boring": drawn once on load (stroke-dashoffset), 700ms ease-out. */
+.scribble { position: relative; display: inline-block; }
+.scribble svg { position: absolute; left: -2%; bottom: -0.08em; width: 104%; height: 0.22em; overflow: visible; pointer-events: none; }
+.scribble path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--ease-out) 450ms; }
+.root[data-mounted] .scribble path { stroke-dashoffset: 0; }
+
+/* Toolbox: the CV skill groups as a two-column definition list. */
+.toolbox { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.toolbox > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.toolbox dt { font: 500 12px/1.9 var(--mono); color: var(--ink-2); }
+.toolbox dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.toolbox dd span { font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; background: var(--soft); color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .toolbox > div { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* Tenure bar under each role's dates: length relative to the longest role. */
+.tenure { display: block; height: 4px; margin-top: 10px; max-width: 150px; background: var(--soft); border-radius: 2px; overflow: hidden; }
+.tenure i { display: block; height: 100%; background: var(--ink-2); transform-origin: 0 50%; transition: transform 700ms var(--ease-out); }
+.role[data-current] .tenure i { background: var(--accent); }
+.role[data-current] .roleDate span:first-child::after { content: "live"; margin-left: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ok); }
+@media (max-width: 560px) { .tenure { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
+  .scribble path, .tenure i { transition: none; }
   .word, .reveal { transform: none; transition: opacity 200ms ease-out; }
   .railMarker, .procPanel, .rolePanel, .procToggle::after, .fnBody { transition-duration: 0ms; }
   .btn:active { transform: none; }
+}
+
+/* Print: a clean summary. Rail, motion and the form are hidden; role details are shown in full. */
+@media print {
+  .layout { display: block; padding: 0; }
+  .rail, .contact form, .heroActions .btn, .procToggle, .fnMark, .roleMore, .tenure, .docMeta { display: none !important; }
+  .word, .reveal { opacity: 1 !important; transform: none !important; }
+  .main { max-width: none; padding: 0; }
+  .hero { padding: 0 0 16px; }
+  .title { font-size: 34pt; margin-bottom: 10px; }
+  .section { padding-top: 18px; }
+  .main::before { content: "humzamalak.dev"; display: block; font: 500 9pt var(--mono); color: var(--muted); margin-bottom: 8px; }
+  .h2 { font-size: 20pt; }
+  .procPanel, .caps, .procLink, .body { display: none !important; }
+  .rolePanel { grid-template-rows: 1fr !important; }
+  .procHead { padding: 10px 0 4px; }
+  .procFoot { padding-bottom: 10px; }
+  .role { padding: 10px 0; }
+  .toolbox > div { padding: 4px 0; }
+  .h2 { margin-bottom: 8px; }
+  .rolePanel ul { padding-top: 6px; }
+  .proc, .role { break-inside: avoid; }
+  .metric strong { font-size: 30pt; }
+  .screenOnly, .contact { display: none !important; }
+  .printOnly { display: inline; }
 }

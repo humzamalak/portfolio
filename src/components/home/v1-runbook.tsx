@@ -1,17 +1,14 @@
 "use client";
 
-// Version 1, "Runbook": the page reads like a well-kept operations document.
+// Home page, "Runbook": the page reads like a well-kept operations document.
 // Editorial serif headlines, a sticky index with scroll-spy, footnotes, expandable procedures.
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
+// Fonts and colour tokens come from app/layout.tsx and globals.css (light and dark).
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { HomeData } from "@/data/home";
-import { CookieSettingsButton } from "@/components/consent";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ContactForm } from "./contact-form";
-import { useRoleDuration, monthYear, useCountUp, useInView, useNow, usePageBackground, ukTime } from "./hooks";
+import { useRoleDuration, monthYear, roleMonths, useCountUp, useInView, useNow, ukTime } from "./hooks";
 import s from "./v1-runbook.module.css";
 
 const SECTIONS = [
@@ -74,7 +71,7 @@ function Metric({ m, start }: { m: HomeData["metrics"][number]; start: boolean }
   const value = useCountUp(m.value, start);
   return (
     <div className={s.metric}>
-      <strong>{value.toLocaleString("en-GB", { minimumFractionDigits: m.decimals, maximumFractionDigits: m.decimals })}<span>{m.suffix}</span></strong>
+      <strong><b className={s.screenOnly}>{value.toLocaleString("en-GB", { minimumFractionDigits: m.decimals, maximumFractionDigits: m.decimals })}</b><b className={s.printOnly}>{m.value.toLocaleString("en-GB", { minimumFractionDigits: m.decimals, maximumFractionDigits: m.decimals })}</b><span>{m.suffix}</span></strong>
       <p>{m.label}</p>
       <small>{m.source}</small>
     </div>
@@ -112,15 +109,19 @@ function Procedure({ item, index }: { item: HomeData["work"][number]; index: num
   );
 }
 
-function Role({ role }: { role: HomeData["roles"][number] }) {
+function Role({ role, longest, shown }: { role: HomeData["roles"][number]; longest: number; shown: boolean }) {
   const [open, setOpen] = useState(false);
   const duration = useRoleDuration(role.start, role.end);
+  const now = useNow(60 * 60 * 1000);
+  const months = role.end ? roleMonths(role.start, role.end, new Date()) : now ? roleMonths(role.start, undefined, now) : 0;
   const panel = useId();
   return (
-    <li className={s.role}>
+    <li className={s.role} data-current={!role.end || undefined}>
       <div className={s.roleDate}>
         <span>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"}</span>
         <small>{duration}</small>
+        {/* Tenure bar: length relative to the longest role. scaleX, not width (DESIGN.md). */}
+        <span className={s.tenure} aria-hidden="true"><i style={{ transform: `scaleX(${shown ? Math.max(0.04, months / longest) : 0})` }} /></span>
       </div>
       <div className={s.roleMain}>
         <h3>{role.role}</h3>
@@ -140,11 +141,11 @@ function Role({ role }: { role: HomeData["roles"][number] }) {
 const IDS = SECTIONS.map(x => x.id);
 
 export default function Runbook({ data }: { data: HomeData }) {
-  usePageBackground("#fbfbfa");
-  
   const active = useActiveSection(IDS);
   const now = useNow(1000);
   const [metricsRef, metricsIn] = useInView<HTMLDivElement>(0.3);
+  const [rolesRef, rolesIn] = useInView<HTMLOListElement>(0.15);
+  const longest = Math.max(1, ...data.roles.map(r => roleMonths(r.start, r.end, now ?? new Date(2026, 0, 1))));
   const [mounted, setMounted] = useState(false);
   useEffect(() => { const id = requestAnimationFrame(() => setMounted(true)); return () => cancelAnimationFrame(id); }, []);
   const activeIndex = Math.max(0, IDS.indexOf(active));
@@ -152,16 +153,7 @@ export default function Runbook({ data }: { data: HomeData }) {
 
   return (
     <div className={s.root} data-mounted={mounted || undefined}>
-      <a className={s.skip} href="#summary">Skip to content</a>
-      <header className={s.header}>
-        <Link href="/" className={s.mark}>Humza Malak<span>runbook</span></Link>
-        <nav aria-label="Main" className={s.headerNav}>
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href={data.github} target="_blank" rel="me noopener noreferrer">GitHub</a>
-          <a className={s.headerCta} href="#contact">Contact</a>
-        </nav>
-      </header>
+      <SiteHeader home />
 
       <div className={s.layout}>
         <aside className={s.rail} aria-label="On this page">
@@ -174,7 +166,7 @@ export default function Runbook({ data }: { data: HomeData }) {
           </ol>
         </aside>
 
-        <main className={s.main}>
+        <main id="main" className={s.main}>
           <section id="summary" className={s.hero} aria-labelledby="rb-title">
             <dl className={s.docMeta}>
               <div><dt>Owner</dt><dd>{data.name}</dd></div>
@@ -185,16 +177,17 @@ export default function Runbook({ data }: { data: HomeData }) {
             </dl>
             <h1 id="rb-title" className={s.title}>
               {["I", "keep", "research", "compute"].map((w, i) => <span key={w + i} className={s.word} style={{ transitionDelay: `${i * 40}ms` }}>{w} </span>)}
-              <span className={s.word} style={{ transitionDelay: "160ms" }}><em>boring</em>, </span>
+              <span className={s.word} style={{ transitionDelay: "160ms" }}><em className={s.scribble}>boring<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 40 4, 80 18, 120 9 S 180 6, 197 11" pathLength="1" /></svg></em>, </span>
               <span className={s.word} style={{ transitionDelay: "200ms" }}>on </span>
               <span className={s.word} style={{ transitionDelay: "240ms" }}>purpose.</span>
             </h1>
             <p className={s.lede}>
-              I&apos;m Humza. I build the compute that researchers run on: a new HPC system, cloud-based HPC<Footnote n={1}>Fabian, LSE&apos;s cloud-based HPC service: operations, capacity, software environments and debugging of user jobs.</Footnote> and the RONIN research cloud<Footnote n={2}>RONIN on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets.</Footnote> at LSE, after 4+ years as a DevOps engineer on AWS and Kubernetes.
+              I&apos;m Humza. I build the compute that researchers run on: a new HPC system, cloud-based HPC<Footnote n={1}>Fabian, LSE&apos;s cloud-based HPC service: operations, capacity, software environments and debugging of user jobs.</Footnote> and the RONIN research cloud<Footnote n={2}>RONIN on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets.</Footnote> at LSE, after four years as a DevOps engineer on AWS and Kubernetes.
             </p>
             <div className={s.heroActions}>
               <a className={s.btn} href="#work">Read the procedures <span aria-hidden="true">↓</span></a>
               <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>
+              <a className={s.link} href={data.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a>
             </div>
             <div className={s.now}>
               <p className={s.kicker}>Current work</p>
@@ -207,10 +200,16 @@ export default function Runbook({ data }: { data: HomeData }) {
           <Reveal as="section" id="principle" className={s.section}>
             <p className={s.kicker}>01 · Operating principle</p>
             <h2 className={s.h2}>Good infrastructure should feel <em>unremarkable</em>.</h2>
-            <p className={s.body}>When releases are predictable and the signal is clear, teams get their attention back. I design the layers in between: foundations, delivery, runtime, and the feedback loop that keeps them healthy.</p>
+            <p className={s.body}>When jobs start on time, environments match and the signal is clear, researchers and engineers get their attention back for the work that matters. I build the layers in between: compute, delivery, runtime, and the feedback loop that keeps them healthy.</p>
             <ol className={s.caps}>
               {data.capabilities.map((c, i) => <li key={c.title}><span>{String(i + 1).padStart(2, "0")}</span><h3>{c.title}</h3><p>{c.body}</p></li>)}
             </ol>
+            {data.stack.length > 0 && <>
+              <p className={s.kicker} style={{ marginTop: 40 }}>Toolbox</p>
+              <dl className={s.toolbox}>
+                {data.stack.map(g => <div key={g.group}><dt>{g.group}</dt><dd>{g.items.map(i => <span key={i}>{i}</span>)}</dd></div>)}
+              </dl>
+            </>}
           </Reveal>
 
           <section id="work" className={s.section} aria-labelledby="rb-proc">
@@ -230,29 +229,20 @@ export default function Runbook({ data }: { data: HomeData }) {
           <section id="experience" className={s.section} aria-labelledby="rb-log">
             <p className={s.kicker}>04 · Change log</p>
             <h2 id="rb-log" className={s.h2}>Where I have <em>worked</em>.</h2>
-            <ol className={s.roles}>{data.roles.map(r => <Role key={r.id} role={r} />)}</ol>
+            <ol ref={rolesRef} className={s.roles}>{data.roles.map(r => <Role key={r.id} role={r} longest={longest} shown={rolesIn} />)}</ol>
             <div className={s.edu}><p className={s.kicker}>Education &amp; certifications</p><ul>{data.education.map(e => <li key={e}>{e}</li>)}</ul></div>
           </section>
 
           <section id="contact" className={`${s.section} ${s.contact}`} aria-labelledby="rb-esc">
             <p className={s.kicker}>05 · Escalation</p>
-            <h2 id="rb-esc" className={s.h2}>Have a system that needs <em>calm</em>?</h2>
-            <p className={s.body}>Tell me where the friction is. I&apos;ll reply with a clear next step, not a sales funnel.</p>
-            <ContactForm email={data.email} submit={<>Send message <span aria-hidden="true">→</span></>} placeholders={{ name: "Your name", email: "you@company.com", message: "A migration, a platform, a stubborn incident..." }} labels={{ message: "What are you working on?" }} classes={{ form: s.form, field: s.field, label: s.label, input: s.input, error: s.error, button: s.btn, alert: s.alert }} />
+            <h2 id="rb-esc" className={s.h2}>Building research <em>infrastructure</em>?</h2>
+            <p className={s.body}>I&apos;m interested in research infrastructure work, especially for AI safety teams. Tell me about the team, the role or the system, and I&apos;ll reply with a clear next step. Or email <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>.</p>
+            <ContactForm email={data.email} submit={<>Send message <span aria-hidden="true">→</span></>} placeholders={{ name: "Your name", email: "you@company.com", message: "A role, a research platform, a stubborn cluster..." }} labels={{ message: "What are you working on?" }} classes={{ form: s.form, field: s.field, label: s.label, input: s.input, error: s.error, button: s.btn, alert: s.alert }} />
           </section>
         </main>
       </div>
 
-      <footer className={s.footer}>
-        <span>© {new Date().getFullYear()} {data.name} · {data.place}</span>
-        <nav aria-label="Footer">
-          <a href={data.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-          <a href={data.github} target="_blank" rel="me noopener noreferrer">GitHub</a>
-          <Link href="/privacy/">Privacy</Link>
-          <Link href="/terms/">Terms</Link>
-          <CookieSettingsButton />
-        </nav>
-      </footer>
+      <SiteFooter print />
     </div>
   );
 }

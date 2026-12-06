@@ -1,6 +1,6 @@
-// One data shape for every home page version, built from the real site data.
-// `worstCase` makes a stress-test copy (long, short, empty, non-Latin, emoji, huge numbers)
-// so each layout can be checked before it ships. It is only used on /prototype/ pages.
+// Home page data, built from the real site data.
+// `worstCase` makes a stress-test copy (long, short, empty, non-Latin, emoji, huge numbers).
+// To check a layout change, render `worstCase(data)` in app/page.tsx locally; never ship it.
 import { caseStudyForRepo } from "@/data/case-studies";
 import { education, experience } from "@/data/experience";
 import { featuredProjects } from "@/data/projects";
@@ -50,7 +50,7 @@ export function buildHomeData(notes: HomeNote[]): HomeData {
     name: "Humza Malak",
     role: "Infrastructure & HPC engineer",
     place: "London, UK",
-    intro: "I build the compute that researchers run on: a new HPC system, cloud-based HPC and the RONIN research cloud at LSE, after 4+ years as a DevOps engineer on AWS and Kubernetes.",
+    intro: "I build the compute that researchers run on: a new HPC system, cloud-based HPC and the RONIN research cloud at LSE, after four years as a DevOps engineer on AWS and Kubernetes.",
     email: CONTACT_EMAIL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,

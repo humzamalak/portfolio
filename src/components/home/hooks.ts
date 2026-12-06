@@ -56,26 +56,6 @@ export function useCountUp(to: number, start: boolean, duration = 900) {
   return reduced && start ? to : value;
 }
 
-export type EdgeTrace = { colo: string; loc: string; http: string; tls: string; ip: string } | null;
-
-/**
- * Reads Cloudflare's own /cdn-cgi/trace on this domain: the data centre (colo) and country (loc)
- * that served this request. It exists only behind Cloudflare, so it returns null in local dev.
- * Nothing is sent to a third party. The IP is not shown, only used to tell v4 from v6.
- */
-export function useEdgeTrace(): EdgeTrace {
-  const [trace, setTrace] = useState<EdgeTrace>(null);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/cdn-cgi/trace").then(r => (r.ok ? r.text() : "")).then(text => {
-      const fields = Object.fromEntries(text.split("\n").filter(Boolean).map(line => line.split("=") as [string, string]));
-      if (!cancelled && fields.colo) setTrace({ colo: fields.colo, loc: fields.loc ?? "", http: fields.http ?? "", tls: fields.tls ?? "", ip: fields.ip?.includes(":") ? "IPv6" : "IPv4" });
-    }).catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
-  return trace;
-}
-
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const monthYear = (value: string) => `${MONTHS[Number(value.slice(5, 7)) - 1]} ${value.slice(0, 4)}`;
 
@@ -119,13 +99,3 @@ export function ukTime(now: Date | null) {
   return now ? now.toLocaleTimeString("en-GB", { timeZone: "Europe/London", hour12: false }) : "--:--:--";
 }
 
-/** Sets the page (html) background so overscroll and the area behind the bar match the version. */
-export function usePageBackground(color: string) {
-  useEffect(() => {
-    const root = document.documentElement;
-    const before = root.style.background;
-    root.style.background = color;
-    document.body.style.background = color;
-    return () => { root.style.background = before; document.body.style.background = ""; };
-  }, [color]);
-}

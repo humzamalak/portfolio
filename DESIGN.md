@@ -4,9 +4,9 @@ Rules for every page of this site. Keep them short. Add a rule when a correction
 
 ## Process (for a new piece of UI)
 
-1. Build 2-3 real versions in the app and pick by feel (`/prototype/<n>/`, keys 1-3).
+1. Build 2-3 real versions in the app and pick by feel. (The home page "Runbook" was picked this way from 10 versions in Dec 2026.)
 2. Animate only what helps the user understand a change of state.
-3. Test with worst-case data (key W on `/prototype/`): long, short, empty, non-Latin, emoji, huge numbers.
+3. Test with worst-case data (`worstCase()` in `src/data/home.ts`): long, short, empty, non-Latin, emoji, huge numbers.
 4. Review the motion against the rules below before the PR.
 
 ## Motion
@@ -29,6 +29,12 @@ Rules for every page of this site. Keep them short. Add a rule when a correction
 - Titles, tags, URLs and company names get `overflow-wrap: anywhere`. Display names do not (they must not break inside a word).
 - Empty lists and fields render nothing, not an empty box.
 - Numbers use `font-variant-numeric: tabular-nums` when they change.
+
+## Theme
+
+- Colours are tokens in `app/globals.css` (`--bg`, `--ink`, `--accent` ...), defined for light and dark. Never hard-code a colour in a component.
+- Type: Instrument Serif for headlines, Inter for text, JetBrains Mono for labels and numbers.
+- Every page must print cleanly (`@media print`): no nav, form or banner.
 
 ## Content
 
