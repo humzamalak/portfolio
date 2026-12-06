@@ -29,7 +29,7 @@ export const experience: ExperienceRole[] = [
     current: true,
     description: "Support 25 research groups: building LSE's new 12-node HPC cluster (NVIDIA H200 GPU and AMD EPYC CPU nodes), running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
     achievements: [
-      "Build LSE's new 12-node HPC cluster of NVIDIA H200 GPU and AMD EPYC CPU nodes, from design, provisioning and configuration through testing and rollout",
+      "Building LSE's new 12-node HPC cluster of NVIDIA H200 GPU and AMD EPYC CPU nodes (in progress). I cover design, provisioning, configuration, testing and rollout to researchers",
       "Support 25 research groups. I match each workload to the right compute and storage, set up environments, and help researchers scale and debug their code",
       "Train researchers to use the HPC cluster and the research cloud",
       "Run Fabian, LSE's cloud-based HPC service, and manage its capacity, software environments and reliability. I also debug failed user jobs",
