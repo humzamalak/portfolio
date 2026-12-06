@@ -29,12 +29,12 @@ export const experience: ExperienceRole[] = [
     current: true,
     description: "Support 25 research groups: building LSE's new High Performance Computing system, running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
     achievements: [
+      "Support 25 research groups: match each group's workload to the right compute and storage, set up environments, and scale and troubleshoot their code",
+      "Train researchers to use the HPC system and the research cloud",
       "Building LSE's new HPC system end to end: design, provisioning, configuration, testing and rollout to research users",
       "Run Fabian, LSE's cloud-based HPC system: operations, capacity, software environments, reliability and debugging of user jobs",
-      "Manage the RONIN research cloud platform on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets",
-      "Work with 25 research groups to match workloads to the right compute and storage, set up environments, and scale and troubleshoot their code",
-      "Train researchers to use the HPC system and the research cloud",
-      "Automate provisioning and maintenance in Python and infrastructure as code so research environments are consistent and reproducible"
+      "Manage the RONIN research cloud on AWS: on-demand machines and clusters for research groups, access control, and compute spend kept within project budgets",
+      "Automate provisioning and maintenance in Python and infrastructure as code, so research environments are consistent, reproducible and quick to start"
     ],
     metrics: [],
     techStack: [
@@ -61,12 +61,10 @@ export const experience: ExperienceRole[] = [
     location: "Remote, UK",
     description: "Modernised a legacy monolith into Kubernetes-based microservices, improving scalability and cutting deployment time by 60%.",
     achievements: [
-      "Modernised a legacy monolith into Kubernetes-based microservices, cutting deployment time by 60%",
-      "Built Jenkins CI/CD pipelines integrated with Bitbucket and Kubernetes, reducing manual release steps by 70%",
-      "Designed and provisioned multi-region AWS infrastructure with Terraform, improving resilience and business continuity",
-      "Integrated HashiCorp Vault for secrets management, eliminating plaintext credentials and improving compliance",
-      "Implemented end-to-end observability with ELK, Prometheus and Grafana, reducing incident resolution time by 40%",
-      "Developed Helm deployment templates across test, staging and production to eliminate configuration drift"
+      "Moved a legacy monolith to Kubernetes-based microservices, cutting deployment time by 60%",
+      "Built Jenkins CI/CD pipelines with Bitbucket, Kubernetes and Helm templates for test, staging and production, cutting manual release steps by 70% and removing configuration drift",
+      "Designed multi-region AWS infrastructure with Terraform, and moved secrets into HashiCorp Vault to remove plaintext credentials",
+      "Built end-to-end observability with ELK, Prometheus and Grafana, cutting incident resolution time by 40%"
     ],
     metrics: [
       { label: "Deployment Time", value: 60, unit: "%", improvement: "reduction" },
@@ -112,10 +110,10 @@ export const experience: ExperienceRole[] = [
     description: "SC-cleared engineer on a Home Office engagement: AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime.",
     achievements: [
       "Managed AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime",
-      "Refactored Terraform modules and CloudFormation stacks, reducing infrastructure provisioning time by 50%",
+      "Presented work to senior Home Office and PA Consulting stakeholders",
+      "Refactored Terraform modules and CloudFormation stacks, cutting infrastructure provisioning time by 50%",
       "Automated CI/CD pipelines with Jenkins, GitHub Actions and GitLab CI, tripling deployment frequency",
-      "Reduced MTTR by 35% through proactive incident management and root cause analysis",
-      "Presented work to senior Home Office and PA Consulting stakeholders"
+      "Cut MTTR by 35% through proactive incident management and root-cause analysis"
     ],
     metrics: [
       { label: "Uptime", value: 99.9, unit: "%" },
@@ -160,8 +158,7 @@ export const experience: ExperienceRole[] = [
     description: "Automated infrastructure provisioning with Terraform and Ansible and built CI/CD pipelines for microservices, taking releases from hours to minutes.",
     achievements: [
       "Automated infrastructure provisioning with Terraform and Ansible, keeping development and production in parity",
-      "Built CI/CD pipelines for microservices, reducing release times from hours to minutes",
-      "Managed MinIO object storage within Kubernetes, improving data reliability and backup efficiency"
+      "Built CI/CD pipelines for microservices, reducing release times from hours to minutes"
     ],
     metrics: [
       { label: "Release Time", value: "minutes", improvement: "from hours" }
@@ -170,15 +167,13 @@ export const experience: ExperienceRole[] = [
       "Terraform",
       "Ansible",
       "Kubernetes",
-      "MinIO",
       "Docker",
       "Jenkins",
       "Git"
     ],
     highlights: [
       "Environment Parity",
-      "Microservices CI/CD",
-      "Object Storage Management"
+      "Microservices CI/CD"
     ]
   },
   {
@@ -191,8 +186,8 @@ export const experience: ExperienceRole[] = [
     location: "Remote, UK",
     description: "Automated AWS networking with Terraform and containerised core services, cutting environment setup time by 80%.",
     achievements: [
-      "Automated AWS networking with Terraform, reducing environment setup time by 80%",
-      "Containerised core services with Docker and Kubernetes, and standardised Ansible configurations, cutting configuration errors by 50%"
+      "Automated AWS networking with Terraform, cutting environment setup time by 80%",
+      "Containerised core services with Docker and Kubernetes and standardised Ansible configuration, cutting configuration errors by 50%"
     ],
     metrics: [
       { label: "Environment Setup Time", value: 80, unit: "%", improvement: "reduction" },
@@ -216,4 +211,5 @@ export const experience: ExperienceRole[] = [
 
 export const education = [
   "BSc Computer Science (Hons), University of Kent, 2019",
+  "Held SC security clearance (PA Consulting, Home Office), 2021–2023",
 ];

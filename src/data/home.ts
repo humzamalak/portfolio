@@ -127,8 +127,8 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     roles: experience.map(role => ({ id: role.id, role: role.role, company: role.company, location: role.location, start: role.startDate, end: role.endDate, summary: role.description, achievements: role.achievements, highlights: role.highlights })),
     education,
     stack: [
-      { group: "Programming", items: ["Python", "Go", "Bash"] },
-      { group: "Research computing", items: ["HPC", "RONIN", "Fabian", "Scheduling"] },
+      { group: "Programming", items: ["Python", "Bash"] },
+      { group: "Research computing", items: ["HPC", "RONIN", "Fabian"] },
       { group: "Distributed systems", items: ["Kubernetes", "Docker", "Helm", "Microservices"] },
       { group: "Cloud", items: ["AWS", "EC2", "S3", "IAM", "EKS", "CloudFormation"] },
       { group: "Infrastructure as code", items: ["Terraform", "Ansible"] },

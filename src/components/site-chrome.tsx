@@ -5,6 +5,7 @@ import { PrintButton, ReadProgress, ThemeToggle } from "@/components/chrome-clie
 export const CONTACT_EMAIL = "humzatmalak@gmail.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/humza-m-64607514b/";
 export const GITHUB_URL = "https://github.com/humzamalak";
+export const CV_URL = "/Humza-Malak-CV.pdf";
 export const MEDIUM_URL = "https://medium.com/@humzatmalak";
 
 // On the home page the nav links scroll in place; elsewhere they go back to the home page.
@@ -23,6 +24,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           <a className="nav-hide" href={GITHUB_URL} target="_blank" rel="me noopener noreferrer">GitHub</a>
           <a className="nav-hide" href={MEDIUM_URL} target="_blank" rel="me noopener noreferrer">Medium</a>
           <a className="nav-hide" href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+          <a className="nav-hide" href={CV_URL} download>CV</a>
           <a className="nav-cta" href={`${base}#contact`}>Contact</a>
           <ThemeToggle />
         </nav>
@@ -40,6 +42,7 @@ export function SiteFooter({ print = false }: { print?: boolean }) {
         <a href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
         <a href={GITHUB_URL} target="_blank" rel="me noopener noreferrer">GitHub</a>
         <a href={MEDIUM_URL} target="_blank" rel="me noopener noreferrer">Medium</a>
+        <a href={CV_URL} download>CV (PDF)</a>
         <Link href="/projects/">Projects</Link>
         <Link href="/privacy/">Privacy</Link>
         <Link href="/terms/">Terms</Link>

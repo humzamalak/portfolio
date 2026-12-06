@@ -45,3 +45,8 @@
 # Next.js static files
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# CV download: short cache so a new version shows within an hour
+/Humza-Malak-CV.pdf
+  Cache-Control: public, max-age=3600
+  Content-Disposition: attachment; filename="Humza-Malak-CV.pdf"
