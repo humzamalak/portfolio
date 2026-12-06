@@ -24,7 +24,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           <a className="nav-hide" href={GITHUB_URL} target="_blank" rel="me noopener noreferrer">GitHub</a>
           <a className="nav-hide" href={MEDIUM_URL} target="_blank" rel="me noopener noreferrer">Medium</a>
           <a className="nav-hide" href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-          <a className="nav-hide" href={CV_URL} download>CV</a>
+          <a className="nav-cv" href={CV_URL} download aria-label="Download CV (PDF)">CV</a>
           <a className="nav-cta" href={`${base}#contact`}>Contact</a>
           <ThemeToggle />
         </nav>

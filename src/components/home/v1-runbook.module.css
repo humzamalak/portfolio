@@ -51,10 +51,10 @@
 .fnBody {
   position: absolute; left: 50%; bottom: calc(100% + 10px); width: min(280px, 78vw); z-index: 5;
   background: var(--tip-bg); color: var(--tip-ink); font-size: 13px; line-height: 1.5; padding: 10px 12px; border-radius: 8px;
-  opacity: 0; transform: translateX(-50%) scale(0.96); transform-origin: 50% 100%; pointer-events: none;
+  opacity: 0; transform: translateX(calc(-50% + var(--shift, 0px))) scale(0.96); transform-origin: 50% 100%; pointer-events: none;
   transition: opacity 150ms ease-out, transform 150ms var(--ease-out);
 }
-.fnBody[data-open] { opacity: 1; transform: translateX(-50%) scale(1); }
+.fnBody[data-open] { opacity: 1; transform: translateX(calc(-50% + var(--shift, 0px))) scale(1); }
 
 .section { padding: clamp(56px, 9vw, 96px) 0 0; scroll-margin-top: 72px; }
 .h2 { font: 400 clamp(36px, 5.4vw, 60px)/1.02 var(--serif); letter-spacing: -0.02em; margin: 0 0 18px; overflow-wrap: break-word; }

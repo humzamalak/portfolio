@@ -54,10 +54,26 @@ function Footnote({ n, children }: { n: number; children: React.ReactNode }) {
     document.addEventListener("keydown", close);
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
   }, [open]);
+  // Keep the tooltip inside the screen: near an edge it shifts sideways instead of overflowing.
+  const tip = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const fit = () => {
+      const el = tip.current;
+      if (!el) return;
+      el.style.setProperty("--shift", "0px");
+      const r = el.getBoundingClientRect();
+      const W = document.documentElement.clientWidth, pad = 12;
+      const shift = r.left < pad ? pad - r.left : r.right > W - pad ? W - pad - r.right : 0;
+      el.style.setProperty("--shift", `${Math.round(shift)}px`);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
   return (
     <span ref={ref} className={s.fn} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button type="button" className={s.fnMark} aria-expanded={open} aria-describedby={id} onClick={() => setOpen(o => !o)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>{n}</button>
-      <span role="tooltip" id={id} className={s.fnBody} data-open={open || undefined}>{children}</span>
+      <span ref={tip} role="tooltip" id={id} className={s.fnBody} data-open={open || undefined}>{children}</span>
     </span>
   );
 }
