@@ -23,6 +23,8 @@ export type WorkItem = {
 
 export type RoleItem = { id: string; role: string; company: string; location?: string; start: string; end?: string; summary: string; achievements: string[]; highlights: string[] };
 
+export type SkillRef = { label: string; detail: string; href: string };
+
 export type Metric = { value: number; decimals: number; suffix: string; label: string; source: string };
 
 export type HomeData = {
@@ -42,10 +44,50 @@ export type HomeData = {
   roles: RoleItem[];
   education: string[];
   stack: { group: string; items: string[] }[];
+  /** For each skill in `stack`: the roles and featured projects on the page that mention it. */
+  skillRefs: Record<string, SkillRef[]>;
   notes: HomeNote[];
 };
 
+// Extra words a skill goes by in the CV text.
+const ALIASES: Record<string, string[]> = {
+  "ELK Stack": ["ELK"],
+  Microservices: ["microservice"],
+  Scheduling: ["schedul", "user jobs"],
+  HPC: ["High Performance Computing", "HPC"],
+  Kubernetes: ["Kubernetes", "EKS", "kubectl", "Minikube"],
+  AWS: ["AWS", "EC2", "S3", "EKS"],
+  "GitHub Actions": ["GitHub Actions"],
+  Fabian: ["Fabian"],
+};
+
+function mentions(text: string, skill: string) {
+  return (ALIASES[skill] ?? [skill]).some(word => {
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Short names (Go, S3, IAM) must match case and whole word; longer ones ignore case and may be a word start.
+    return word.length <= 3 ? new RegExp(`\\b${escaped}\\b`).test(text) : new RegExp(`\\b${escaped}`, "i").test(text);
+  });
+}
+
 export function buildHomeData(notes: HomeNote[]): HomeData {
+  const data = buildBase(notes);
+  // Roles match on the CV text only (title, summary, bullets), so a link always points at words the reader can see.
+  const roleTexts = experience.map(role => ({ id: role.id, label: role.company.replace(/ \(.*\)$/, "").replace("London School of Economics and Political Science", "LSE"), detail: role.role, text: [role.role, role.description, ...role.achievements].join(" ") }));
+  const workTexts = featuredProjects.map((project, i) => {
+    const study = caseStudyForRepo(project.link);
+    return { i, label: project.title, detail: `P-${String(i + 1).padStart(2, "0")} · ${project.category}`, text: [project.title, project.description, ...project.techStack, ...(study ? [...study.stack, ...study.built] : [])].join(" ") };
+  });
+  const skillRefs: Record<string, SkillRef[]> = {};
+  for (const skill of data.stack.flatMap(g => g.items)) {
+    skillRefs[skill] = [
+      ...roleTexts.filter(r => mentions(r.text, skill)).map(r => ({ label: r.label, detail: r.detail, href: `#role-${r.id}` })),
+      ...workTexts.filter(w => mentions(w.text, skill)).map(w => ({ label: w.label, detail: w.detail, href: `#work-${w.i + 1}` })),
+    ];
+  }
+  return { ...data, skillRefs };
+}
+
+function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
   return {
     name: "Humza Malak",
     role: "Cloud & platform engineer",

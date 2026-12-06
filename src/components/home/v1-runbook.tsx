@@ -83,7 +83,7 @@ function Procedure({ item, index }: { item: HomeData["work"][number]; index: num
   const panel = useId();
   const hasDetail = !!(item.lesson || item.problem);
   return (
-    <li className={s.proc} data-open={open || undefined}>
+    <li id={`work-${index + 1}`} className={s.proc} data-open={open || undefined}>
       <button type="button" className={s.procHead} aria-expanded={hasDetail ? open : undefined} aria-controls={hasDetail ? panel : undefined} onClick={() => hasDetail && setOpen(o => !o)} disabled={!hasDetail} tabIndex={hasDetail ? 0 : -1}>
         <span className={s.procNum}>P-{String(index + 1).padStart(2, "0")}</span>
         <span className={s.procMain}>
@@ -109,6 +109,43 @@ function Procedure({ item, index }: { item: HomeData["work"][number]; index: num
   );
 }
 
+/** One toolbox row. Hover, focus or tap a skill to see the roles and projects on this page that use it. */
+function ToolRow({ group, items, refs }: { group: string; items: string[]; refs: HomeData["skillRefs"] }) {
+  const [active, setActive] = useState<string | null>(null);
+  const [pinned, setPinned] = useState(false);
+  const panel = useId();
+  const shown = active ? refs[active] ?? [] : [];
+  const leave = () => { if (!pinned) setActive(null); };
+  return (
+    <div className={s.toolRow} onMouseLeave={leave} data-open={active || undefined}>
+      <dt>{group}</dt>
+      <dd>
+        <span className={s.chips}>
+          {items.map(item => {
+            const count = refs[item]?.length ?? 0;
+            return count ? (
+              <button key={item} type="button" className={s.chip} aria-pressed={active === item} aria-controls={panel}
+                onMouseEnter={() => { if (!pinned) setActive(item); }}
+                onFocus={() => setActive(item)}
+                onClick={() => { const same = active === item && pinned; setPinned(!same); setActive(same ? null : item); }}>
+                {item}<sup>{count}</sup>
+              </button>
+            ) : <span key={item} className={s.chip} data-static>{item}</span>;
+          })}
+        </span>
+        <span className={s.refPanel} id={panel} aria-live="polite">
+          <span>
+            {active && <>
+              <span className={s.refLabel}>{active} is used in</span>
+              {shown.map(ref => <a key={ref.href} className={s.ref} href={ref.href} onClick={() => { setPinned(false); setActive(null); }}><b>{ref.label}</b><small>{ref.detail}</small><i aria-hidden="true">→</i></a>)}
+            </>}
+          </span>
+        </span>
+      </dd>
+    </div>
+  );
+}
+
 function Role({ role, longest, shown }: { role: HomeData["roles"][number]; longest: number; shown: boolean }) {
   const [open, setOpen] = useState(false);
   const duration = useRoleDuration(role.start, role.end);
@@ -116,7 +153,7 @@ function Role({ role, longest, shown }: { role: HomeData["roles"][number]; longe
   const months = role.end ? roleMonths(role.start, role.end, new Date()) : now ? roleMonths(role.start, undefined, now) : 0;
   const panel = useId();
   return (
-    <li className={s.role} data-current={!role.end || undefined}>
+    <li id={`role-${role.id}`} className={s.role} data-current={!role.end || undefined}>
       <div className={s.roleDate}>
         <span>{monthYear(role.start)} – {role.end ? monthYear(role.end) : "now"}</span>
         <small>{duration}</small>
@@ -208,7 +245,7 @@ export default function Runbook({ data }: { data: HomeData }) {
             {data.stack.length > 0 && <>
               <p className={s.kicker} style={{ marginTop: 40 }}>Toolbox</p>
               <dl className={s.toolbox}>
-                {data.stack.map(g => <div key={g.group}><dt>{g.group}</dt><dd>{g.items.map(i => <span key={i}>{i}</span>)}</dd></div>)}
+                {data.stack.map(g => <ToolRow key={g.group} group={g.group} items={g.items} refs={data.skillRefs} />)}
               </dl>
             </>}
           </Reveal>
