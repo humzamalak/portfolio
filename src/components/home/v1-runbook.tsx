@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { HomeData } from "@/data/home";
-import { CV_URL, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ContactForm } from "./contact-form";
 import { useRoleDuration, monthYear, roleMonths, useCountUp, useInView, useNow, ukTime } from "./hooks";
 import s from "./v1-runbook.module.css";
@@ -243,7 +243,6 @@ export default function Runbook({ data }: { data: HomeData }) {
             </p>
             <div className={s.heroActions}>
               <a className={s.btn} href="#work">Read the procedures <span aria-hidden="true">↓</span></a>
-              <a className={`${s.btn} ${s.btnGhost}`} href={CV_URL} download>Download CV <span className={s.btnNote}>PDF</span></a>
             </div>
             <div className={s.now}>
               <p className={s.kicker}>Current work</p>
