@@ -96,7 +96,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     email: CONTACT_EMAIL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
-    now: ["Working with LSE researchers to get their workloads running", "Building LSE's new HPC system end to end", "Running the RONIN research cloud on AWS and keeping spend in budget"],
+    now: ["Supporting 25 LSE research groups and getting their workloads running", "Building LSE's new HPC system end to end", "Running the RONIN research cloud on AWS and keeping spend in budget"],
     goal: "Next, I want a forward deployed engineering role: embedded with customers, scoping the real problem, and shipping working systems in their environment, from the first call to production.",
     capabilities: [
       { title: "Embedded delivery", body: "Work directly with users and clients: scope the problem, build in their environment, hand over to their team, and own it to production." },
@@ -104,6 +104,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
       { title: "Automation & reliability", body: "Python, Terraform and Ansible, CI/CD, observability, and root-cause analysis." },
     ],
     metrics: [
+      { value: 25, decimals: 0, suffix: "", label: "research groups supported", source: "LSE · 2025–now" },
       { value: 60, decimals: 0, suffix: "%", label: "shorter deployment time", source: "Enterprise Architecture Solutions · 2023–25" },
       { value: 99.9, decimals: 1, suffix: "%", label: "uptime on AWS workloads", source: "PA Consulting · 2021–23" },
       { value: 40, decimals: 0, suffix: "%", label: "faster incident resolution", source: "Enterprise Architecture Solutions · 2023–25" },

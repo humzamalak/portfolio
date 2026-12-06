@@ -101,7 +101,8 @@
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; min-width: 0; }
 .tags li { font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 999px; background: var(--soft); color: var(--ink-2); max-width: 100%; overflow-wrap: anywhere; }
 
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+@media (max-width: 480px) { .metrics { grid-template-columns: minmax(0, 1fr); } }
 .metric { border-top: 2px solid var(--ink); padding-top: 14px; min-width: 0; }
 .metric strong { display: block; font: 400 clamp(52px, 7vw, 76px)/1 var(--serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .metric strong span { color: var(--accent); }

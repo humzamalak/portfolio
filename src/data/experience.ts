@@ -27,12 +27,13 @@ export const experience: ExperienceRole[] = [
     role: "HPC & Research Cloud Engineer",
     startDate: "2025-01-12",
     current: true,
-    description: "Building LSE's new High Performance Computing system, running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
+    description: "Support 25 research groups: building LSE's new High Performance Computing system, running the cloud-based HPC service Fabian and the RONIN research cloud platform, and working with researchers to run their workloads reliably at scale.",
     achievements: [
       "Building LSE's new HPC system end to end: design, provisioning, configuration, testing and rollout to research users",
       "Run Fabian, LSE's cloud-based HPC system: operations, capacity, software environments, reliability and debugging of user jobs",
       "Manage the RONIN research cloud platform on AWS: on-demand machines and clusters for research groups, access, and compute spend within project budgets",
-      "Work with researchers to match workloads to the right compute and storage, set up environments, and scale and troubleshoot their code",
+      "Work with 25 research groups to match workloads to the right compute and storage, set up environments, and scale and troubleshoot their code",
+      "Train researchers to use the HPC system and the research cloud",
       "Automate provisioning and maintenance in Python and infrastructure as code so research environments are consistent and reproducible"
     ],
     metrics: [],
@@ -108,12 +109,13 @@ export const experience: ExperienceRole[] = [
     endDate: "2023-09",
     current: false,
     location: "Remote, UK",
-    description: "Managed AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime.",
+    description: "SC-cleared engineer on a Home Office engagement: AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime.",
     achievements: [
       "Managed AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime",
       "Refactored Terraform modules and CloudFormation stacks, reducing infrastructure provisioning time by 50%",
       "Automated CI/CD pipelines with Jenkins, GitHub Actions and GitLab CI, tripling deployment frequency",
-      "Reduced MTTR by 35% through proactive incident management and root cause analysis"
+      "Reduced MTTR by 35% through proactive incident management and root cause analysis",
+      "Presented work to senior Home Office and PA Consulting stakeholders"
     ],
     metrics: [
       { label: "Uptime", value: 99.9, unit: "%" },
@@ -213,5 +215,5 @@ export const experience: ExperienceRole[] = [
 ];
 
 export const education = [
-  "BSc Computer Science (Hons), University of Kent",
+  "BSc Computer Science (Hons), University of Kent, 2019",
 ];
