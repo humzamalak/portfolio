@@ -225,8 +225,6 @@ export default function Runbook({ data }: { data: HomeData }) {
             <div className={s.heroActions}>
               <a className={s.btn} href="#work">Read the procedures <span aria-hidden="true">↓</span></a>
               <a className={`${s.btn} ${s.btnGhost}`} href={CV_URL} download>Download CV <span className={s.btnNote}>PDF</span></a>
-              <a className={s.link} href={`mailto:${data.email}`}>{data.email}</a>
-              <a className={s.link} href={data.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a>
             </div>
             <div className={s.now}>
               <p className={s.kicker}>Current work</p>
