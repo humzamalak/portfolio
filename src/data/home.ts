@@ -96,7 +96,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     email: CONTACT_EMAIL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
-    now: ["Supporting 25 LSE research groups and getting their workloads running", "Building LSE's new 12-node GPU cluster (NVIDIA H200 and A100)", "Running the RONIN research cloud on AWS and keeping spend in budget"],
+    now: ["Supporting 25 LSE research groups and getting their workloads running", "Building LSE's new 12-node HPC cluster (NVIDIA H200 GPUs and CPU nodes)", "Running the RONIN research cloud on AWS and keeping spend in budget"],
     goal: "Next, I want a forward deployed engineering role: embedded with customers, scoping the real problem, and shipping working systems in their environment, from the first call to production.",
     capabilities: [
       { title: "Embedded delivery", body: "Work directly with users and clients: scope the problem, build in their environment, hand over to their team, and own it to production." },
@@ -128,7 +128,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     education,
     stack: [
       { group: "Programming", items: ["Python", "Bash"] },
-      { group: "Research computing", items: ["HPC", "GPU (H200, A100)", "RONIN", "Fabian"] },
+      { group: "Research computing", items: ["HPC", "GPU (H200)", "RONIN", "Fabian"] },
       { group: "Distributed systems", items: ["Kubernetes", "Docker", "Helm", "Microservices"] },
       { group: "Cloud", items: ["AWS", "EC2", "S3", "IAM", "EKS", "CloudFormation"] },
       { group: "Infrastructure as code", items: ["Terraform", "Ansible"] },
