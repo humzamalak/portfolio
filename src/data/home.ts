@@ -59,6 +59,8 @@ const ALIASES: Record<string, string[]> = {
   AWS: ["AWS", "EC2", "S3", "EKS"],
   "GitHub Actions": ["GitHub Actions"],
   Fabian: ["Fabian"],
+  "NVIDIA H200 GPU clusters": ["H200"],
+  "Active Directory": ["Active Directory"],
 };
 
 function mentions(text: string, skill: string) {
@@ -90,13 +92,13 @@ export function buildHomeData(notes: HomeNote[]): HomeData {
 function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
   return {
     name: "Humza Malak",
-    role: "Cloud & platform engineer",
+    role: "Forward deployed & cloud platform engineer",
     place: "London, UK",
     intro: "I work alongside the people who use what I build, find the real problem, and ship it in their environment. Today that is researchers at LSE; before that, four years shipping AWS and Kubernetes platforms for consulting clients and product teams.",
     email: CONTACT_EMAIL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
-    now: ["Building LSE's new on-premises GPU HPC cluster", "Leading the move off Fabian, LSE's old HPC system", "Running RONIN, LSE's AWS research platform, for 25 projects"],
+    now: ["Leading the move off Fabian, LSE’s legacy HPC platform (£400k/year saved)", "Deploying LSE’s NVIDIA H200 GPU cluster and its Open OnDemand portal for 1,000 users", "Running RONIN, LSE’s AWS research platform, for 25 research projects"],
     goal: "Next, I want a forward deployed engineering role: embedded with customers, scoping the real problem, and shipping working systems in their environment, from the first call to production.",
     capabilities: [
       { title: "Embedded delivery", body: "Work directly with users and clients: scope the problem, build in their environment, hand over to their team, and own it to production." },
@@ -128,12 +130,13 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     education,
     stack: [
       { group: "Programming", items: ["Python", "Bash"] },
-      { group: "Research computing", items: ["HPC", "Slurm", "Open OnDemand", "Spack", "RONIN"] },
+      { group: "GPU/HPC", items: ["NVIDIA H200 GPU clusters", "Slurm", "Spack", "Open OnDemand", "RONIN", "Active Directory"] },
       { group: "Distributed systems", items: ["Kubernetes", "Docker", "Helm", "Microservices"] },
-      { group: "Cloud", items: ["AWS", "EC2", "S3", "IAM", "EKS", "CloudFormation"] },
+      { group: "Cloud", items: ["AWS", "EKS", "EC2", "S3", "IAM", "VPC", "Lambda", "EventBridge", "CloudFormation"] },
       { group: "Infrastructure as code", items: ["Terraform", "Ansible"] },
       { group: "Observability", items: ["Prometheus", "Grafana", "ELK Stack"] },
-      { group: "CI/CD & security", items: ["GitHub Actions", "Jenkins", "GitLab CI", "Vault"] },
+      { group: "CI/CD & security", items: ["GitLab CI", "GitHub Actions", "Jenkins", "HashiCorp Vault"] },
+      { group: "Data", items: ["MongoDB Atlas", "MinIO"] },
     ],
     notes,
   };

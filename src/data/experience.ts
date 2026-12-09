@@ -27,17 +27,14 @@ export const experience: ExperienceRole[] = [
     role: "Research Environment Specialist",
     startDate: "2026-01-12",
     current: true,
-    description: "Building LSE's new on-premises GPU HPC cluster, leading the move off the old Fabian HPC system, running the RONIN research platform on AWS for 25 projects and 1,000 users, and securing a Trusted Research Environment for sensitive NHS data.",
+    description: "Leading the decommissioning of LSE’s legacy HPC platform (Fabian), a £400k/year saving, deploying a new NVIDIA H200 GPU cluster with an Open OnDemand portal for 1,000 users, running the RONIN research platform on AWS, and securing a Trusted Research Environment for sensitive NHS data.",
     achievements: [
-      "Building LSE's new on-premises GPU HPC cluster with the research computing team, using Slurm, Spack and Active Directory. Three NVIDIA H200 GPU nodes are in place; CPU nodes will follow",
-      "Leading the migration from Fabian, LSE's previous HPC system, to the new cluster and RONIN, a move that removes a £400,000 yearly hosting cost. This covers reviewing the infrastructure, archiving old users and projects, and helping researchers move",
-      "Built the cluster's Open OnDemand web portal, which gives 1,000 users one entry point to on-premises GPU jobs, the AWS-based HPC service and RONIN, and is managed as an Ansible playbook in GitLab",
-      "Running RONIN, LSE's AWS research platform for 25 projects and 1,000 users, and handling provisioning, IAM, storage and VM lifecycle",
-      "Designed a three-tier machine image pipeline with EC2 Image Builder, Lambda and EventBridge, and packaged licensed software (Stata) as Ubuntu and Windows images",
-      "Contained a critical PHP remote code execution vulnerability (CVSS 9.2) on an internet-facing platform: blocked public access, patched the platform and verified the fix, confirmed from the logs that nothing was compromised, then audited every other AWS account",
-      "Secured a Trusted Research Environment for sensitive NHS data: coordinated a Cyber Essentials Plus audit (assessed by Jisc), supported by Qualys scans across 23 hosts, ran a DSP Toolkit gap analysis, and wrote the access, data egress and image management policies",
-      "Built a usage and cost baseline for LSE's two cloud research services from AWS Cost Explorer, Slurm accounting and directory data, which supports recovering project costs from research grants through AWS Budgets",
-      "Working with research teams on their projects, including cloud infrastructure for a RAG pipeline and a multi-terabyte data migration plan, and writing training material",
+      "£400k/year cost elimination: Leading the decommissioning of LSE’s legacy HPC platform (Fabian) and migrating researchers onto a new on-premises GPU cluster and AWS (RONIN), covering architecture reviews, data archiving, and hands-on user transitions",
+      "Researcher-facing AI & data delivery: Partnering directly with research teams to architect cloud infrastructure for a RAG pipeline, plan multi-terabyte data migrations, and produce practical onboarding and training materials",
+      "On-premises GPU cluster & self-service portal: Deploying LSE’s NVIDIA H200 GPU HPC cluster (Slurm, Spack, Active Directory) and built its Open OnDemand web portal (automated via Ansible in GitLab), giving 1,000 users unified access to on-premises GPUs, AWS HPC, and RONIN",
+      "AWS research platform & image automation: Operating RONIN across 25 research projects and 1,000 users (IAM, storage, VM lifecycles), and designed an automated three-tier image pipeline (EC2 Image Builder, Lambda, EventBridge) to package licensed software (Stata) for Ubuntu and Windows",
+      "Critical incident response (CVSS 9.2): Contained an active PHP remote code execution risk on an internet-facing platform by isolating public access, patching and verifying the fix, auditing logs to confirm zero compromise, and reviewing all remaining AWS accounts",
+      "NHS compliance & FinOps: Secured a Trusted Research Environment for sensitive NHS data—leading a Jisc-assessed Cyber Essentials Plus audit (Qualys across 23 hosts), NHS DSP Toolkit gap analysis, and security policies—and built an AWS Cost Explorer/Slurm usage baseline to enable grant cost recovery via AWS Budgets",
     ],
     metrics: [],
     techStack: [
@@ -56,6 +53,19 @@ export const experience: ExperienceRole[] = [
     ]
   },
   {
+    id: "career-break-2025",
+    company: "Independent projects",
+    role: "Career break",
+    startDate: "2025-01",
+    endDate: "2026-01",
+    current: false,
+    description: "Took a planned career break to care for a family member whilst building independent cloud, automation, and infrastructure projects (github.com/humzamalak | humzamalak.dev).",
+    achievements: [],
+    metrics: [],
+    techStack: ["AWS", "Kubernetes", "Terraform", "GitHub Actions"],
+    highlights: ["Independent cloud and infrastructure projects"]
+  },
+  {
     id: "devops-eas-2023-2025",
     company: "Enterprise Architecture Solutions",
     role: "DevOps Engineer",
@@ -63,13 +73,12 @@ export const experience: ExperienceRole[] = [
     endDate: "2025-01",
     current: false,
     location: "Remote, UK",
-    description: "Modernised a legacy monolith into Kubernetes-based microservices, improving scalability and cutting deployment time by 60%.",
+    description: "Re-architected a legacy monolith into Kubernetes microservices on AWS EKS, accelerating deployment times by 60%.",
     achievements: [
-      "Migrated a legacy monolith to Kubernetes-based microservices on AWS EKS, cutting deployment time by 60%",
-      "Cut manual release steps by 70% with Jenkins CI/CD pipelines integrated with Bitbucket and Kubernetes",
-      "Cut incident resolution time by 40% by setting up observability with ELK, Prometheus and Grafana",
-      "Built multi-region AWS infrastructure with Terraform and failover-aware MongoDB Atlas connections, so no data was lost during cluster disruptions",
-      "Replaced plaintext credentials with HashiCorp Vault, and stopped configuration drift with Helm templates across test, staging and production",
+      "Re-architected a legacy monolith into Kubernetes microservices on AWS EKS, accelerating deployment times by 60%",
+      "Automated release pipelines with Jenkins, Bitbucket, and Kubernetes, eliminating 70% of manual deployment steps",
+      "Built multi-region AWS infrastructure in Terraform with failover-aware MongoDB Atlas connections, ensuring zero data loss during cluster disruptions",
+      "Deployed centralised observability (ELK, Prometheus, Grafana) that shortened incident resolution by 40%, replaced plaintext secrets with HashiCorp Vault, and standardised test, staging, and production environments with Helm",
     ],
     metrics: [
       { label: "Deployment Time", value: 60, unit: "%", improvement: "reduction" },
@@ -112,13 +121,11 @@ export const experience: ExperienceRole[] = [
     endDate: "2023-09",
     current: false,
     location: "Remote, UK",
-    description: "SC-cleared engineer on a Home Office programme: AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime.",
+    description: "SC-cleared engineer on a UK Home Office programme, operating production AWS platforms for 10,000+ concurrent users at 99.9% uptime.",
     achievements: [
-      "Ran AWS EC2, S3, IAM and EKS for customer-facing applications with 10,000+ concurrent users at 99.9% uptime",
-      "Presented the team's work to senior Home Office and PA Consulting stakeholders",
-      "Cut mean time to recovery by 35% through structured incident management and root cause analysis",
-      "Cut provisioning time by 50% by refactoring Terraform modules and CloudFormation stacks",
-      "Tripled deployment frequency and cut manual release steps by 60% by automating CI/CD with Jenkins, GitHub Actions and GitLab CI",
+      "Operated production AWS (EC2, S3, IAM, EKS) platforms supporting 10,000+ concurrent users at 99.9% uptime, presenting technical progress and architecture updates directly to senior Home Office and PA Consulting stakeholders",
+      "Tripled deployment frequency and removed 60% of manual release steps through CI/CD automation across Jenkins, GitHub Actions, and GitLab CI",
+      "Halved infrastructure provisioning time by refactoring Terraform modules and CloudFormation stacks, and reduced mean time to recovery by 35% through structured incident response and root cause analysis",
     ],
     metrics: [
       { label: "Uptime", value: 99.9, unit: "%" },
@@ -160,10 +167,9 @@ export const experience: ExperienceRole[] = [
     endDate: "2021-05",
     current: false,
     location: "Remote, UK",
-    description: "Automated infrastructure provisioning with Terraform and Ansible and built CI/CD pipelines for microservices, taking releases from hours to minutes.",
+    description: "Automated microservices CI/CD, reducing releases from hours to minutes.",
     achievements: [
-      "Cut release times from hours to minutes with automated CI/CD pipelines for microservices",
-      "Provisioned infrastructure with Terraform and Ansible to keep development and production in parity, and ran MinIO object storage on Kubernetes",
+      "Automated microservices CI/CD (reducing releases from hours to minutes), maintained dev/prod parity with Terraform and Ansible, and operated MinIO object storage on Kubernetes",
     ],
     metrics: [
       { label: "Release Time", value: "minutes", improvement: "from hours" }
@@ -189,10 +195,9 @@ export const experience: ExperienceRole[] = [
     endDate: "2021-01",
     current: false,
     location: "Remote, UK",
-    description: "Automated AWS networking with Terraform and containerised core services, cutting environment setup time by 80%.",
+    description: "Automated AWS networking with Terraform, making environment setup 80% faster.",
     achievements: [
-      "Cut environment setup time by 80% by automating AWS networking with Terraform",
-      "Standardised Ansible configuration, which cut configuration errors by 50%, and containerised core services with Docker and Kubernetes",
+      "Automated AWS networking with Terraform (80% faster environment setup), standardised Ansible (50% fewer configuration errors), and containerised core services with Docker and Kubernetes",
     ],
     metrics: [
       { label: "Environment Setup Time", value: 80, unit: "%", improvement: "reduction" },
@@ -216,5 +221,5 @@ export const experience: ExperienceRole[] = [
 
 export const education = [
   "BSc Computer Science (Hons), University of Kent, 2019",
-  "Held SC security clearance (PA Consulting, Home Office), 2021–2023",
+  "SC Security Clearance (held via PA Consulting, Home Office), 2021–2023",
 ];
