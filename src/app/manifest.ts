@@ -4,9 +4,9 @@ export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Humza Malak — Platform & DevOps Engineer',
+    name: 'Humza Malak — Cloud & Platform Engineer',
     short_name: 'Humza Malak',
-    description: 'Humza Malak designs calm, observable cloud platforms and delivery systems.',
+    description: 'Humza Malak works alongside the people who use his systems and ships them in their environment: AWS, Kubernetes, Terraform, Python and research computing.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f2f0ea',

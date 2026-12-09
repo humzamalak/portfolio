@@ -21,13 +21,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function CaseStudyPage({ params }: Params) {
   const study = getCaseStudy((await params).slug);
   if (!study) notFound();
+  const index = caseStudies.findIndex(s => s.slug === study.slug);
+  const next = caseStudies[(index + 1) % caseStudies.length];
   return (
-    <SimplePage label={`Case study · ${study.category}`} title={study.title}>
+    <SimplePage wide label={`Case study ${String(index + 1).padStart(2, "0")} · ${study.category}`} title={study.title}>
       <p className="case-summary">{study.summary}</p>
-      <p className="updated"><a href={study.repo} target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+      <div className="case-meta">
+        <a className="text-link" href={study.repo} target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+        <div className="tag-list">{study.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+      </div>
 
-      <h2>How it fits together</h2>
-      <ol className="case-flow" aria-label="Architecture, from left to right">
+      <div className="prose">
+        <h2>How it fits together</h2>
+      </div>
+      <ol className="case-flow" aria-label="Architecture, in order">
         {study.flow.map(stage => (
           <li key={stage.label}>
             <strong>{stage.label}</strong>
@@ -36,23 +43,30 @@ export default async function CaseStudyPage({ params }: Params) {
         ))}
       </ol>
 
-      <h2>The problem</h2>
-      <p>{study.problem}</p>
+      <div className="prose">
+        <h2>The problem</h2>
+        <p>{study.problem}</p>
 
-      <h2>What I built</h2>
-      <ul>{study.built.map(item => <li key={item}>{item}</li>)}</ul>
+        <h2>What I built</h2>
+        <ul>{study.built.map(item => <li key={item}>{item}</li>)}</ul>
 
-      <h2>Decisions</h2>
-      <ul>{study.decisions.map(item => <li key={item}>{item}</li>)}</ul>
+        <h2>Decisions</h2>
+        <ul>{study.decisions.map(item => <li key={item}>{item}</li>)}</ul>
 
-      <h2>What went wrong: {study.lesson.title}</h2>
-      <p>{study.lesson.body}</p>
+        <aside className="case-lesson">
+          <p className="kicker">What went wrong</p>
+          <h2>{study.lesson.title}</h2>
+          <p>{study.lesson.body}</p>
+        </aside>
 
-      <h2>What I would improve next</h2>
-      <ul>{study.next.map(item => <li key={item}>{item}</li>)}</ul>
+        <h2>What I would improve next</h2>
+        <ul>{study.next.map(item => <li key={item}>{item}</li>)}</ul>
+      </div>
 
-      <div className="tag-list case-stack">{study.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
-      <p className="updated"><Link href="/projects/">← All projects</Link></p>
+      <div className="case-foot">
+        <Link className="text-link" href="/projects/">← All projects</Link>
+        {next && next.slug !== study.slug && <Link className="text-link" href={`/work/${next.slug}/`}>Next: {next.title} →</Link>}
+      </div>
     </SimplePage>
   );
 }

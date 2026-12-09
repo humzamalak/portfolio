@@ -67,7 +67,7 @@ export function ConsentBanner() {
     <div className="consent-banner" role="dialog" aria-live="polite" aria-label="Cookie and analytics choice">
       <p>I use analytics to see which pages people read. It only runs if you accept. <a href="/privacy/">Privacy policy</a></p>
       <div className="consent-actions">
-        <button type="button" className="button button-dark" onClick={() => decide("accepted")}>Accept</button>
+        <button type="button" className="button" onClick={() => decide("accepted")}>Accept</button>
         <button type="button" className="consent-decline" onClick={() => decide("declined")}>Decline</button>
       </div>
     </div>

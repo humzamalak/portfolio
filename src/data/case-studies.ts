@@ -48,7 +48,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     lesson: {
       title: "The Prometheus CRD that was too big",
-      body: "Syncing the Prometheus stack failed with \"metadata.annotations: Too long: may not be more than 262144 bytes\". Kubernetes limits annotations to 256 KB, and large inline Helm values in the Argo CD Application pushed the CRD over it. The fix was to move the values into external values files in Git. It is now in the troubleshooting guide.",
+      body: "Syncing the Prometheus stack failed with \"metadata.annotations: Too long: may not be more than 262144 bytes\". Kubernetes limits annotations to 256 KB. With client-side apply, kubectl stores the whole object in the last-applied-configuration annotation, and the Prometheus CRDs are larger than that limit. The fix was to sync that application with ServerSideApply=true, which does not write the annotation.",
     },
     next: [
       "docs/architecture.md still describes an older layout (environments/, applications/). Update it to match argo-apps/ and helm-charts/.",
