@@ -27,28 +27,31 @@ export const experience: ExperienceRole[] = [
     role: "HPC & Research Cloud Engineer",
     startDate: "2025-01-12",
     current: true,
-    description: "Building LSE's new 12-node HPC cluster (NVIDIA H200 GPU and AMD EPYC CPU nodes), operating the cloud-based HPC service Fabian and the RONIN research cloud, and supporting 25 research groups to run their workloads reliably at scale.",
+    description: "Building LSE's new 12-node GPU HPC cluster, leading the move off the old Fabian HPC system, running the RONIN research platform on AWS for 25 projects and 1,000 users, and securing a Trusted Research Environment for sensitive NHS data.",
     achievements: [
-      "Building LSE's new 12-node HPC cluster of NVIDIA H200 GPU and AMD EPYC CPU nodes (in progress), covering design, provisioning, configuration, testing and rollout to researchers",
-      "Supporting 25 research groups: matching each workload to the right compute and storage, setting up environments, and helping researchers scale and debug their code",
-      "Training researchers to use the HPC cluster and the research cloud",
-      "Operating Fabian, LSE's cloud-based HPC service: managing capacity, software environments and reliability, and debugging failed user jobs",
-      "Managing the RONIN research cloud on AWS: providing on-demand machines and clusters to research groups, controlling access, and keeping compute spend within each project's budget",
-      "Writing Python and infrastructure-as-code automation for provisioning and maintenance, keeping research environments consistent and quick to start",
+      "Building LSE's new 12-node on-premises HPC cluster (NVIDIA H200 GPU and AMD EPYC CPU nodes) with the research computing team, using Slurm, Spack and Active Directory (in progress)",
+      "Lead engineer for the move from Fabian, LSE's previous HPC system, to the new cluster and RONIN, which removes a £500,000 yearly hosting cost. Review the infrastructure, archive old users and projects, and help researchers move",
+      "Built the cluster's Open OnDemand web portal for 1,000 users, one entry point to on-premises GPU jobs, the AWS-based HPC service and RONIN, managed as an Ansible playbook in GitLab",
+      "Run RONIN, LSE's AWS research platform for 25 projects and 1,000 users (provisioning, IAM, storage, VM lifecycle). Designed a three-tier machine image pipeline with EC2 Image Builder, Lambda and EventBridge, and packaged licensed software (Stata) as Ubuntu and Windows images",
+      "Contained a critical PHP remote code execution vulnerability (CVSS 9.2) on an internet-facing platform: blocked public access, patched and verified the fix, confirmed from the logs that nothing was compromised, then audited every other AWS account",
+      "Secured a Trusted Research Environment for sensitive NHS data: coordinated a Cyber Essentials Plus audit (assessed by Jisc) with Qualys scans across 23 hosts, ran a DSP Toolkit gap analysis, and wrote the access, data egress and image management policies",
+      "Built a usage and cost baseline for LSE's two cloud research services from AWS Cost Explorer, Slurm accounting and directory data, and recover project costs from research grants through AWS Budgets",
+      "Work with research teams on their projects, including cloud infrastructure for a RAG pipeline and a multi-terabyte data migration plan; write knowledge articles and training material",
     ],
     metrics: [],
     techStack: [
-      "HPC",
+      "Slurm",
+      "Open OnDemand",
       "RONIN",
       "AWS",
-      "Python",
-      "Infrastructure as Code"
+      "Ansible",
+      "Qualys"
     ],
     highlights: [
-      "HPC System Build",
-      "Cloud HPC (Fabian)",
-      "RONIN Research Cloud",
-      "Researcher Support"
+      "HPC Cluster Build",
+      "Fabian Migration Lead",
+      "RONIN Research Platform",
+      "NHS Trusted Research Environment"
     ]
   },
   {
@@ -61,11 +64,11 @@ export const experience: ExperienceRole[] = [
     location: "Remote, UK",
     description: "Modernised a legacy monolith into Kubernetes-based microservices, improving scalability and cutting deployment time by 60%.",
     achievements: [
-      "Migrated a legacy monolith to Kubernetes microservices on AWS EKS and reduced deployment time by 60%",
-      "Built Jenkins pipelines with Bitbucket, Kubernetes and Helm charts for test, staging and production, removing 70% of manual release steps and ending configuration drift between environments",
-      "Provisioned multi-region AWS infrastructure (EKS, IAM, VPC peering) in Terraform and set up failover-aware connections to MongoDB Atlas",
-      "Replaced plaintext secrets with HashiCorp Vault sidecar injection",
-      "Deployed ELK, Prometheus and Grafana across the platform, which cut incident resolution time by 40%",
+      "Migrated a legacy monolith to Kubernetes-based microservices on AWS EKS, cutting deployment time by 60%",
+      "Cut manual release steps by 70% with Jenkins CI/CD pipelines integrated with Bitbucket and Kubernetes",
+      "Cut incident resolution time by 40% by setting up observability with ELK, Prometheus and Grafana",
+      "Designed and provisioned multi-region AWS infrastructure with Terraform, and configured failover-aware MongoDB Atlas connectivity with zero data loss during cluster disruptions",
+      "Removed plaintext credentials with HashiCorp Vault, and configuration drift with Helm templates across test, staging and production",
     ],
     metrics: [
       { label: "Deployment Time", value: 60, unit: "%", improvement: "reduction" },
@@ -110,12 +113,11 @@ export const experience: ExperienceRole[] = [
     location: "Remote, UK",
     description: "SC-cleared engineer on a Home Office programme: AWS EC2, S3, IAM and EKS for customer-facing applications supporting 10,000+ concurrent users at 99.9% uptime.",
     achievements: [
-      "Managed AWS EC2, S3, IAM and EKS for customer-facing applications with 10,000+ concurrent users and 99.9% uptime",
+      "Ran AWS EC2, S3, IAM and EKS for customer-facing applications with 10,000+ concurrent users at 99.9% uptime",
       "Presented the team's work to senior Home Office and PA Consulting stakeholders",
-      "Worked with development teams to remove 60% of manual deployment work",
-      "Refactored Terraform modules and CloudFormation stacks and halved infrastructure provisioning time",
-      "Automated CI/CD in Jenkins, GitHub Actions and GitLab CI and tripled deployment frequency",
-      "Diagnosed server, network and database incidents and reduced MTTR by 35%",
+      "Cut mean time to recovery by 35% through structured incident management and root cause analysis",
+      "Cut provisioning time by 50% by refactoring Terraform modules and CloudFormation stacks",
+      "Tripled deployment frequency and cut manual release steps by 60% by automating CI/CD with Jenkins, GitHub Actions and GitLab CI",
     ],
     metrics: [
       { label: "Uptime", value: 99.9, unit: "%" },
@@ -159,8 +161,8 @@ export const experience: ExperienceRole[] = [
     location: "Remote, UK",
     description: "Automated infrastructure provisioning with Terraform and Ansible and built CI/CD pipelines for microservices, taking releases from hours to minutes.",
     achievements: [
-      "Automated build, test and deploy pipelines for microservices and brought release time down from hours to minutes",
-      "Used Terraform and Ansible to keep development and production matched, and ran MinIO object storage on Kubernetes",
+      "Cut release times from hours to minutes with automated CI/CD pipelines for microservices",
+      "Provisioned infrastructure with Terraform and Ansible, keeping development and production in parity, and ran MinIO object storage on Kubernetes",
     ],
     metrics: [
       { label: "Release Time", value: "minutes", improvement: "from hours" }
@@ -188,8 +190,8 @@ export const experience: ExperienceRole[] = [
     location: "Remote, UK",
     description: "Automated AWS networking with Terraform and containerised core services, cutting environment setup time by 80%.",
     achievements: [
-      "Wrote Terraform for AWS VPCs, subnets and firewall rules and reduced environment setup time by 80%",
-      "Standardised Ansible configuration and containerised services with Docker and Kubernetes, halving configuration errors and speeding up onboarding",
+      "Cut environment setup time by 80% by automating AWS networking with Terraform",
+      "Cut configuration errors by 50% by standardising Ansible configuration, and containerised core services with Docker and Kubernetes",
     ],
     metrics: [
       { label: "Environment Setup Time", value: 80, unit: "%", improvement: "reduction" },
