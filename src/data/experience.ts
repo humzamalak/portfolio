@@ -24,8 +24,8 @@ export const experience: ExperienceRole[] = [
   {
     id: "hpc-lse-2025",
     company: "London School of Economics and Political Science (LSE)",
-    role: "HPC & Research Cloud Engineer",
-    startDate: "2025-01-12",
+    role: "Research Environment Specialist",
+    startDate: "2026-01-12",
     current: true,
     description: "Building LSE's new 12-node GPU HPC cluster, leading the move off the old Fabian HPC system, running the RONIN research platform on AWS for 25 projects and 1,000 users, and securing a Trusted Research Environment for sensitive NHS data.",
     achievements: [

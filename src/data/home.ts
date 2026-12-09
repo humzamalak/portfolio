@@ -104,7 +104,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
       { title: "Automation & reliability", body: "Python, Terraform and Ansible, CI/CD, observability, and root-cause analysis." },
     ],
     metrics: [
-      { value: 25, decimals: 0, suffix: "", label: "research projects on RONIN", source: "LSE · 2025–now" },
+      { value: 25, decimals: 0, suffix: "", label: "research projects on RONIN", source: "LSE · 2026–now" },
       { value: 60, decimals: 0, suffix: "%", label: "shorter deployment time", source: "Enterprise Architecture Solutions · 2023–25" },
       { value: 99.9, decimals: 1, suffix: "%", label: "uptime on AWS workloads", source: "PA Consulting · 2021–23" },
       { value: 40, decimals: 0, suffix: "%", label: "faster incident resolution", source: "Enterprise Architecture Solutions · 2023–25" },
