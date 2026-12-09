@@ -27,10 +27,10 @@ export const experience: ExperienceRole[] = [
     role: "Research Environment Specialist",
     startDate: "2026-01-12",
     current: true,
-    description: "Building LSE's new 12-node GPU HPC cluster, leading the move off the old Fabian HPC system, running the RONIN research platform on AWS for 25 projects and 1,000 users, and securing a Trusted Research Environment for sensitive NHS data.",
+    description: "Building LSE's new on-premises GPU HPC cluster, leading the move off the old Fabian HPC system, running the RONIN research platform on AWS for 25 projects and 1,000 users, and securing a Trusted Research Environment for sensitive NHS data.",
     achievements: [
-      "Building LSE's new 12-node on-premises HPC cluster (NVIDIA H200 GPU and AMD EPYC CPU nodes) with the research computing team, using Slurm, Spack and Active Directory (in progress)",
-      "Lead engineer for the move from Fabian, LSE's previous HPC system, to the new cluster and RONIN, which removes a £500,000 yearly hosting cost. Review the infrastructure, archive old users and projects, and help researchers move",
+      "Building LSE's new on-premises GPU HPC cluster with the research computing team, using Slurm, Spack and Active Directory. Three NVIDIA H200 GPU nodes are in place; CPU nodes are still to be added",
+      "Lead engineer for the move from Fabian, LSE's previous HPC system, to the new cluster and RONIN, which removes a £400,000 yearly hosting cost. Review the infrastructure, archive old users and projects, and help researchers move",
       "Built the cluster's Open OnDemand web portal for 1,000 users, one entry point to on-premises GPU jobs, the AWS-based HPC service and RONIN, managed as an Ansible playbook in GitLab",
       "Run RONIN, LSE's AWS research platform for 25 projects and 1,000 users (provisioning, IAM, storage, VM lifecycle). Designed a three-tier machine image pipeline with EC2 Image Builder, Lambda and EventBridge, and packaged licensed software (Stata) as Ubuntu and Windows images",
       "Contained a critical PHP remote code execution vulnerability (CVSS 9.2) on an internet-facing platform: blocked public access, patched and verified the fix, confirmed from the logs that nothing was compromised, then audited every other AWS account",

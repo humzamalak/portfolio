@@ -96,7 +96,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     email: CONTACT_EMAIL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
-    now: ["Building LSE's new 12-node HPC cluster (NVIDIA H200 GPUs, AMD EPYC CPUs)", "Leading the move off Fabian, LSE's old HPC system", "Running RONIN, LSE's AWS research platform, for 25 projects"],
+    now: ["Building LSE's new on-premises GPU HPC cluster", "Leading the move off Fabian, LSE's old HPC system", "Running RONIN, LSE's AWS research platform, for 25 projects"],
     goal: "Next, I want a forward deployed engineering role: embedded with customers, scoping the real problem, and shipping working systems in their environment, from the first call to production.",
     capabilities: [
       { title: "Embedded delivery", body: "Work directly with users and clients: scope the problem, build in their environment, hand over to their team, and own it to production." },
@@ -128,7 +128,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     education,
     stack: [
       { group: "Programming", items: ["Python", "Bash"] },
-      { group: "Research computing", items: ["HPC", "Slurm", "Open OnDemand", "GPU (H200)", "AMD EPYC", "RONIN"] },
+      { group: "Research computing", items: ["HPC", "Slurm", "Open OnDemand", "Spack", "RONIN"] },
       { group: "Distributed systems", items: ["Kubernetes", "Docker", "Helm", "Microservices"] },
       { group: "Cloud", items: ["AWS", "EC2", "S3", "IAM", "EKS", "CloudFormation"] },
       { group: "Infrastructure as code", items: ["Terraform", "Ansible"] },
