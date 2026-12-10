@@ -59,7 +59,7 @@ export const experience: ExperienceRole[] = [
     startDate: "2025-01",
     endDate: "2026-01",
     current: false,
-    description: "Took a planned career break to care for a family member whilst building independent cloud, automation, and infrastructure projects (github.com/humzamalak | humzamalak.dev).",
+    description: "Took a planned career break whilst building independent cloud, automation, and infrastructure projects (github.com/humzamalak | humzamalak.dev).",
     achievements: [],
     metrics: [],
     techStack: ["AWS", "Kubernetes", "Terraform", "GitHub Actions"],
