@@ -43,6 +43,27 @@ function loadAnalytics() {
   }
 }
 
+const analyticsLoaded = () => !!(document.getElementById("cf-beacon") || document.getElementById("ga-script"));
+
+/**
+ * Decline after Accept. Loaded scripts cannot be unloaded, so tell GA to stop, delete its
+ * cookies, and reload the page: the reload starts without analytics (stored choice is "declined").
+ */
+export function stopAnalytics() {
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  w.gtag?.("consent", "update", { analytics_storage: "denied" });
+  const host = location.hostname;
+  const domains = ["", host, `.${host}`, `.${host.split(".").slice(-2).join(".")}`];
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0].trim();
+    if (!name.startsWith("_ga")) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain ? `; domain=${domain}` : ""}`;
+    }
+  }
+  location.reload();
+}
+
 export function ConsentBanner() {
   const [open, setOpen] = useState(false);
 
@@ -59,6 +80,7 @@ export function ConsentBanner() {
   function decide(choice: Choice) {
     try { localStorage.setItem(STORAGE_KEY, choice); } catch {}
     if (choice === "accepted") loadAnalytics();
+    else if (analyticsLoaded()) { stopAnalytics(); return; }
     setOpen(false);
   }
 

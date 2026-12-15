@@ -12,6 +12,7 @@ type FieldErrors = Partial<Record<Field, string>>;
 export function validate(values: Record<Field, string>): FieldErrors {
   const errors: FieldErrors = {};
   if (!values.name.trim()) errors.name = "Please enter your name.";
+  else if (values.name.length > 200) errors.name = "Please keep your name under 200 characters.";
   if (!values.email.trim()) errors.email = "Please enter your email address.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = "Please enter a valid email address.";
   if (!values.message.trim()) errors.message = "Please tell me a little about what you are working on.";
@@ -48,6 +49,8 @@ export function ContactForm({ email, classes, labels = {}, prefixes = {}, placeh
     setErrors(fieldErrors);
     setServerError("");
     if (Object.keys(fieldErrors).length > 0) {
+      // Leave the error state too, or the alert shows "Please try again" with no reason.
+      setStatus("idle");
       event.currentTarget.querySelector<HTMLElement>(`[name="${Object.keys(fieldErrors)[0]}"]`)?.focus();
       return;
     }
@@ -87,7 +90,7 @@ export function ContactForm({ email, classes, labels = {}, prefixes = {}, placeh
 
   return (
     <form className={classes.form} onSubmit={onSubmit} noValidate>
-      {field("name", <input className={classes.input} {...props("name")} autoComplete="name" required />)}
+      {field("name", <input className={classes.input} {...props("name")} autoComplete="name" required maxLength={200} />)}
       {field("email", <input className={classes.input} {...props("email")} type="email" autoComplete="email" required />)}
       {field("message", <textarea className={classes.textarea ?? classes.input} {...props("message")} required rows={5} maxLength={5000} />)}
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
