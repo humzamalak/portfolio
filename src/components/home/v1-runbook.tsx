@@ -54,6 +54,12 @@ function Footnote({ n, children }: { n: number; children: React.ReactNode }) {
     document.addEventListener("keydown", close);
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
   }, [open]);
+  // A tap fires mouseenter and focus (both open) before click, so a plain toggle closed the
+  // tooltip on the first tap. Decide from the state at pointerdown instead. A mouse click
+  // never closes it (hover already opened it); Esc, a click outside or leaving closes it.
+  const openAtDown = useRef<boolean | null>(null);
+  const pointerDown = (event: React.PointerEvent) => { openAtDown.current = event.pointerType === "mouse" ? false : open; };
+  const click = () => { const was = openAtDown.current ?? open; openAtDown.current = null; setOpen(!was); };
   // Keep the tooltip inside the screen: near an edge it shifts sideways instead of overflowing.
   const tip = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -72,7 +78,7 @@ function Footnote({ n, children }: { n: number; children: React.ReactNode }) {
   }, []);
   return (
     <span ref={ref} className={s.fn} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button type="button" className={s.fnMark} aria-expanded={open} aria-describedby={id} onClick={() => setOpen(o => !o)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>{n}</button>
+      <button type="button" className={s.fnMark} aria-expanded={open} aria-describedby={id} onPointerDown={pointerDown} onClick={click} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>{n}</button>
       <span ref={tip} role="tooltip" id={id} className={s.fnBody} data-open={open || undefined}>{children}</span>
     </span>
   );
@@ -147,7 +153,9 @@ function Procedure({ item, index }: { item: HomeData["work"][number]; index: num
 /** One toolbox row. Hover, focus or tap a skill to see the roles and projects on this page that use it. */
 function ToolRow({ group, items, refs }: { group: string; items: string[]; refs: HomeData["skillRefs"] }) {
   const [active, setActive] = useState<string | null>(null);
-  const [pinned, setPinned] = useState(false);
+  // The pinned chip, kept apart from `active`: focus changes `active` before click runs,
+  // so a click must compare with the pinned chip, not the active one.
+  const [pinned, setPinned] = useState<string | null>(null);
   const panel = useId();
   const shown = active ? refs[active] ?? [] : [];
   const leave = () => { if (!pinned) setActive(null); };
@@ -162,7 +170,7 @@ function ToolRow({ group, items, refs }: { group: string; items: string[]; refs:
               <button key={item} type="button" className={s.chip} aria-pressed={active === item} aria-controls={panel}
                 onMouseEnter={() => { if (!pinned) setActive(item); }}
                 onFocus={() => setActive(item)}
-                onClick={() => { const same = active === item && pinned; setPinned(!same); setActive(same ? null : item); }}>
+                onClick={() => { const same = pinned === item; setPinned(same ? null : item); setActive(same ? null : item); }}>
                 {item}<sup>{count}</sup>
               </button>
             ) : <span key={item} className={s.chip} data-static>{item}</span>;
@@ -172,7 +180,7 @@ function ToolRow({ group, items, refs }: { group: string; items: string[]; refs:
           <span>
             {active && <>
               <span className={s.refLabel}>{active} is used in</span>
-              {shown.map(ref => <a key={ref.href} className={s.ref} href={ref.href} onClick={() => { setPinned(false); setActive(null); }}><b>{ref.label}</b><small>{ref.detail}</small><i aria-hidden="true">→</i></a>)}
+              {shown.map(ref => <a key={ref.href} className={s.ref} href={ref.href} onClick={() => { setPinned(null); setActive(null); }}><b>{ref.label}</b><small>{ref.detail}</small><i aria-hidden="true">→</i></a>)}
             </>}
           </span>
         </span>

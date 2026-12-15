@@ -1,4 +1,10 @@
 import { onRequestPost } from '../../functions/api/contact'
+import { webcrypto } from 'crypto'
+import { TextEncoder } from 'util'
+
+// The Pages Function runs on Workers, which has crypto.subtle. jsdom has neither it nor TextEncoder, so use Node's.
+Object.defineProperty(globalThis, 'crypto', { value: webcrypto, configurable: true })
+Object.assign(globalThis, { TextEncoder })
 
 // The contact endpoint is a Cloudflare Pages Function that calls the Resend REST API with fetch.
 const mockFetch = global.fetch as jest.MockedFunction<typeof fetch>
@@ -84,5 +90,22 @@ describe('POST /api/contact (Pages Function)', () => {
     mockFetch.mockResolvedValueOnce({ ok: true } as Response)
     const response = await post(valid)
     expect(response.headers.get('Access-Control-Allow-Origin') ?? null).toBeNull()
+  })
+
+  it('sends the same Idempotency-Key for the same message, so a retry does not send it twice', async () => {
+    mockFetch.mockResolvedValue({ ok: true } as Response)
+    await post(valid)
+    await post(valid)
+    await post({ ...valid, message: 'Another message' })
+    const keys = mockFetch.mock.calls.map(([, init]) => (init?.headers as Record<string, string>)['Idempotency-Key'])
+    expect(keys[0]).toMatch(/^contact-[0-9a-f]{64}$/)
+    expect(keys[1]).toBe(keys[0])
+    expect(keys[2]).not.toBe(keys[0])
+  })
+
+  it('returns 400 when the name is too long', async () => {
+    const response = await post({ ...valid, name: 'x'.repeat(201) })
+    expect(response.status).toBe(400)
+    expect(mockFetch).not.toHaveBeenCalled()
   })
 })
