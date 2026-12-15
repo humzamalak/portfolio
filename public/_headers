@@ -2,19 +2,27 @@
 # Headers for security, performance, and caching
 
 # Global security headers for all routes
+# CSP: scripts and styles keep 'unsafe-inline' because the static export puts Next.js data and the
+# theme script inline. Every other source is limited to this site plus the hosts the site uses:
+# Cloudflare Web Analytics, Google Analytics (only after consent) and Cloudflare Turnstile.
+# X-XSS-Protection is set to 0: the old browser filter is removed or unsafe, and CSP replaces it.
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
-  X-XSS-Protection: 1; mode=block
-  X-DNS-Prefetch-Control: on
+  X-XSS-Protection: 0
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  ! Access-Control-Allow-Origin
 
 # API routes - no caching
 /api/*
   Cache-Control: no-cache, no-store, must-revalidate
   Pragma: no-cache
   Expires: 0
+  X-Robots-Tag: noindex
 
 # Static assets - long-term caching
 /*.js
