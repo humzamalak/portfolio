@@ -1,5 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 
+// stopAnalytics() reloads the page; jsdom cannot navigate, so silence its 'not implemented' error.
+beforeAll(() => { jest.spyOn(console, 'error').mockImplementation(() => {}) })
+
 const TOKEN = 'test-cf-token'
 
 // consent.tsx reads the token when the module loads, so set it before the import.
@@ -51,5 +54,16 @@ describe('Cloudflare Web Analytics consent', () => {
     await showBanner()
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(beacon()).not.toBeNull()
+  })
+
+  it('stops analytics when the visitor declines after accepting', async () => {
+    await showBanner()
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }))
+    expect(beacon()).not.toBeNull()
+    document.cookie = '_ga=GA1.1.123; path=/'
+    act(() => { window.dispatchEvent(new Event('open-cookie-settings')) })
+    fireEvent.click(screen.getByRole('button', { name: 'Decline' }))
+    expect(localStorage.getItem('analytics-consent')).toBe('declined')
+    expect(document.cookie).not.toContain('_ga=')
   })
 })
