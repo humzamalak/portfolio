@@ -2,6 +2,7 @@
 
 import { FormEvent, ReactNode, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Turnstile } from "./turnstile";
 
 // Same behaviour as the old home page form: client checks, POST /api/contact (Pages Function),
 // then /thank-you/. Each home version passes its own class names and labels.
@@ -36,6 +37,8 @@ export function ContactForm({ email, classes, labels = {}, prefixes = {}, placeh
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [serverError, setServerError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [attempts, setAttempts] = useState(0);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,14 +53,18 @@ export function ContactForm({ email, classes, labels = {}, prefixes = {}, placeh
     }
     setStatus("sending");
     try {
-      const response = await fetch("/api/contact", { method: "POST", body: JSON.stringify(values), headers: { "Content-Type": "application/json" } });
+      // "company" is the hidden honeypot field: people leave it empty, many bots fill it.
+      const payload = { ...values, company: String(form.get("company") ?? ""), turnstileToken };
+      const response = await fetch("/api/contact", { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json" } });
       if (response.ok) { router.push("/thank-you/"); return; }
       const data = await response.json().catch(() => ({})) as { error?: string };
       setServerError(data.error ?? "The message could not be sent.");
       setStatus("error");
+      setAttempts(count => count + 1);
     } catch {
       setServerError("The network request failed.");
       setStatus("error");
+      setAttempts(count => count + 1);
     }
   }
 
@@ -83,6 +90,11 @@ export function ContactForm({ email, classes, labels = {}, prefixes = {}, placeh
       {field("name", <input className={classes.input} {...props("name")} autoComplete="name" required />)}
       {field("email", <input className={classes.input} {...props("email")} type="email" autoComplete="email" required />)}
       {field("message", <textarea className={classes.textarea ?? classes.input} {...props("message")} required rows={5} maxLength={5000} />)}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="contact-company">Company (leave empty)</label>
+        <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
+      <Turnstile onToken={setTurnstileToken} resetKey={attempts} className={classes.field} />
       <button className={classes.button} disabled={status === "sending"} aria-busy={status === "sending"}>{status === "sending" ? sending : submit}</button>
       <p className={classes.alert} role="alert">{status === "error" && <>{serverError} Please try again, or email me at <a href={`mailto:${email}`}>{email}</a>.</>}</p>
     </form>

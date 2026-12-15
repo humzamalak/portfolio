@@ -10,11 +10,17 @@ const env = {
   CONTACT_FROM_NAME: 'Test Portfolio',
 }
 
-const post = (body: unknown, overrides: Partial<typeof env> = {}) =>
-  onRequestPost({
-    request: { json: async () => body } as unknown as Request,
-    env: { ...env, ...overrides },
-  })
+type Env = typeof env & { TURNSTILE_SECRET_KEY?: string }
+
+// A small stand-in for Request: only the parts the function reads.
+const request = (raw: string, headers: Record<string, string> = {}) => {
+  const all: Record<string, string> = { 'content-type': 'application/json', origin: 'https://humzamalak.dev' }
+  for (const [key, value] of Object.entries(headers)) all[key.toLowerCase()] = value
+  return { headers: { get: (key: string) => all[key.toLowerCase()] ?? null }, text: async () => raw } as unknown as Request
+}
+
+const post = (body: unknown, overrides: Partial<Env> = {}, headers: Record<string, string> = {}) =>
+  onRequestPost({ request: request(JSON.stringify(body), headers), env: { ...env, ...overrides } })
 
 const valid = { name: 'John Doe', email: 'john@example.com', message: 'Test message' }
 
@@ -34,6 +40,12 @@ describe('POST /api/contact (Pages Function)', () => {
     expect((await response.json()).error).toBe('Please enter a valid email address.')
   })
 
+  it('refuses an email address that could add a second recipient', async () => {
+    const response = await post({ ...valid, email: '"a,b"@example.com' })
+    expect(response.status).toBe(400)
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
   it('returns 400 when the message is too long', async () => {
     const response = await post({ ...valid, message: 'x'.repeat(5001) })
     expect(response.status).toBe(400)
@@ -41,11 +53,48 @@ describe('POST /api/contact (Pages Function)', () => {
   })
 
   it('returns 400 when the body is not valid JSON', async () => {
-    const response = await onRequestPost({
-      request: { json: async () => { throw new SyntaxError('bad json') } } as unknown as Request,
-      env,
-    })
+    const response = await onRequestPost({ request: request('{bad json'), env })
     expect(response.status).toBe(400)
+  })
+
+  it('returns 400 when a field is not a string', async () => {
+    const response = await post({ ...valid, name: { a: 1 } })
+    expect(response.status).toBe(400)
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('returns 413 for a body over 16 KB', async () => {
+    const response = await onRequestPost({ request: request('x'.repeat(17 * 1024)), env })
+    expect(response.status).toBe(413)
+  })
+
+  it('returns 413 when Content-Length says the body is over 16 KB', async () => {
+    const response = await post(valid, {}, { 'content-length': String(1024 * 1024) })
+    expect(response.status).toBe(413)
+  })
+
+  it('returns 403 for a post from another site', async () => {
+    const response = await post(valid, {}, { origin: 'https://evil.example' })
+    expect(response.status).toBe(403)
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('accepts a post from a Cloudflare preview URL', async () => {
+    mockFetch.mockResolvedValueOnce({ ok: true } as Response)
+    const response = await post(valid, {}, { origin: 'https://abc123.humza-portfolio.pages.dev' })
+    expect(response.status).toBe(200)
+  })
+
+  it('returns 415 for a text/plain body (the type a cross-site HTML form can send)', async () => {
+    const response = await post(valid, {}, { 'content-type': 'text/plain' })
+    expect(response.status).toBe(415)
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('returns success but sends nothing when the honeypot field is filled', async () => {
+    const response = await post({ ...valid, company: 'Spam Inc' })
+    expect(response.status).toBe(200)
+    expect(mockFetch).not.toHaveBeenCalled()
   })
 
   it('returns 503 when RESEND_API_KEY is not set', async () => {
@@ -74,8 +123,21 @@ describe('POST /api/contact (Pages Function)', () => {
     expect(sent.text).toContain('Test message')
   })
 
+  it('removes line breaks from the name before it goes in the subject', async () => {
+    mockFetch.mockResolvedValueOnce({ ok: true } as Response)
+    await post({ ...valid, name: 'John\r\nBcc: x@example.com' })
+    const sent = JSON.parse(mockFetch.mock.calls[0][1]?.body as string)
+    expect(sent.subject).not.toMatch(/[\r\n]/)
+  })
+
   it('returns 502 when Resend rejects the message', async () => {
     mockFetch.mockResolvedValueOnce({ ok: false } as Response)
+    const response = await post(valid)
+    expect(response.status).toBe(502)
+  })
+
+  it('returns 502 when Resend cannot be reached', async () => {
+    mockFetch.mockRejectedValueOnce(new Error('network'))
     const response = await post(valid)
     expect(response.status).toBe(502)
   })
@@ -84,5 +146,32 @@ describe('POST /api/contact (Pages Function)', () => {
     mockFetch.mockResolvedValueOnce({ ok: true } as Response)
     const response = await post(valid)
     expect(response.headers.get('Access-Control-Allow-Origin') ?? null).toBeNull()
+  })
+
+  describe('with Turnstile on', () => {
+    const on = { TURNSTILE_SECRET_KEY: 'secret' }
+
+    it('returns 403 and sends nothing when the token is missing', async () => {
+      const response = await post(valid, on)
+      expect(response.status).toBe(403)
+      expect(mockFetch).not.toHaveBeenCalled()
+    })
+
+    it('returns 403 when Cloudflare rejects the token', async () => {
+      mockFetch.mockResolvedValueOnce({ json: async () => ({ success: false }) } as Response)
+      const response = await post({ ...valid, turnstileToken: 'bad' }, on)
+      expect(response.status).toBe(403)
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+    })
+
+    it('sends the email when the token is valid', async () => {
+      mockFetch
+        .mockResolvedValueOnce({ json: async () => ({ success: true }) } as Response)
+        .mockResolvedValueOnce({ ok: true } as Response)
+      const response = await post({ ...valid, turnstileToken: 'good' }, on, { 'cf-connecting-ip': '203.0.113.9' })
+      expect(response.status).toBe(200)
+      expect(mockFetch.mock.calls[0][0]).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify')
+      expect(mockFetch.mock.calls[1][0]).toBe('https://api.resend.com/emails')
+    })
   })
 })
