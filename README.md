@@ -11,10 +11,11 @@ The source for [humzamalak.dev](https://humzamalak.dev), the personal site of Hu
 | `/projects/` | Project list | `src/data/projects.ts` |
 | `/notes/` and `/notes/<slug>/` | Field notes written in Markdown | `content/notes/` |
 | `/rss.xml` | RSS feed of published notes | `src/app/rss.xml/` |
+| `/cv.json` | CV data in [JSON Resume](https://jsonresume.org/schema) format. The job search bot reads it | `src/data/cv.json` |
 | `/privacy/`, `/terms/` | Privacy policy and terms | `src/app/privacy/`, `src/app/terms/` |
 | `/api/contact` | Contact form endpoint (Pages Function) | `functions/api/contact.ts` |
 
-To change the experience, projects or case studies, edit the files in `src/data/`. To add a note, see "Writing field notes" below.
+To change the CV (employers, titles, dates, bullets, skills, education), edit `src/data/cv.json`. The experience section and `/cv.json` both come from it. The PDF in `public/Humza-Malak-CV.pdf` is still made by hand, so update it at the same time. To change the extra text the site shows for a role, or the projects and case studies, edit the other files in `src/data/`. To add a note, see "Writing field notes" below.
 
 ## Requirements
 
