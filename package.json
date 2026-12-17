@@ -36,20 +36,10 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.3",
-<<<<<<< HEAD
     "autoprefixer": "^10.7.1",
-    "cypress": "^15.19.0",
-<<<<<<< HEAD
-=======
-    "autoprefixer": "^10.5.4",
     "cypress": "^16.5.1",
->>>>>>> origin/dependabot/npm_and_yarn/cypress-16.5.1
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.1",
-=======
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.4.6",
->>>>>>> origin/dependabot/npm_and_yarn/eslint-10.17.0
+    "eslint-config-next": "^16.5.1",
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",
     "tailwindcss": "^4.3.3",
