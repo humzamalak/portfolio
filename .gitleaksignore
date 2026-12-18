@@ -1,0 +1,9 @@
+# Findings the key scan may skip, each with the reason. Add a new one only with a reason.
+
+# aws-access-token: Made-up AWS key in a test of the redaction code.
+919357a08ce8b646319fdd80c6c893f1f7181068:scripts/chat-draft/lib.test.mjs:aws-access-token:36
+bc4ebbdb16f64a0b3172186464387470b3816e3c:scripts/chat-draft/lib.test.mjs:aws-access-token:36
+
+# generic-api-key: Cloudflare Web Analytics site token: public by design, it is in the page code.
+9ac26a6f68ca4572f53a8675db114242f3e1c42f:.env.production:generic-api-key:3
+b587c24a570ce8e3a8edd58ba91a0b9a3b2286a6:.env.production:generic-api-key:3
