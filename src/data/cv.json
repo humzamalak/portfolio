@@ -2,24 +2,24 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Humza Malak",
-    "label": "Forward Deployed & Cloud Platform Engineer",
+    "label": "Cloud & AI Platform Engineer (GPU, AWS, Kubernetes)",
     "email": "humzatmalak@gmail.com",
     "url": "https://humzamalak.dev",
-    "summary": "Cloud and platform engineer with 5+ years of experience building and operating production AWS, Kubernetes, and GPU/HPC infrastructure for high-scale and regulated environments (including SC-cleared UK Government and NHS data). Currently embedded with academic research teams at LSE, turning complex AI, data, and compute requirements into reliable self-service platforms.",
+    "summary": "Cloud and AI platform engineer with 5+ years of experience building and running production AWS, Kubernetes and GPU/HPC platforms in regulated environments, including UK Home Office and NHS data. Deployed the NVIDIA H200 GPU cluster at LSE and now runs self-service GPU and AWS platforms for 1,000 researchers. Works directly with research teams to turn AI, data and compute needs into reliable platforms.",
     "location": {
       "city": "London",
       "countryCode": "GB"
     },
     "profiles": [
       {
-        "network": "LinkedIn",
-        "username": "humza-m-64607514b",
-        "url": "https://www.linkedin.com/in/humza-m-64607514b"
-      },
-      {
         "network": "GitHub",
         "username": "humzamalak",
         "url": "https://github.com/humzamalak"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "humza-m-64607514b",
+        "url": "https://www.linkedin.com/in/humza-m-64607514b"
       }
     ]
   },
@@ -31,21 +31,24 @@
       "description": "Data and Technology Services",
       "startDate": "2026-01-12",
       "highlights": [
-        "£400k/year cost elimination: Leading the decommissioning of LSE’s legacy HPC platform (Fabian) and migrating researchers onto a new on-premises GPU cluster and AWS (RONIN), covering architecture reviews, data archiving, and hands-on user transitions",
-        "Researcher-facing AI & data delivery: Partnering directly with research teams to architect cloud infrastructure for a RAG pipeline, plan multi-terabyte data migrations, and produce practical onboarding and training materials",
-        "On-premises GPU cluster & self-service portal: Deploying LSE’s NVIDIA H200 GPU HPC cluster (Slurm, Spack, Active Directory) and built its Open OnDemand web portal (automated via Ansible in GitLab), giving 1,000 users unified access to on-premises GPUs, AWS HPC, and RONIN",
-        "AWS research platform & image automation: Operating RONIN across 25 research projects and 1,000 users (IAM, storage, VM lifecycles), and designed an automated three-tier image pipeline (EC2 Image Builder, Lambda, EventBridge) to package licensed software (Stata) for Ubuntu and Windows",
-        "Critical incident response (CVSS 9.2): Contained an active PHP remote code execution risk on an internet-facing platform by isolating public access, patching and verifying the fix, auditing logs to confirm zero compromise, and reviewing all remaining AWS accounts",
-        "NHS compliance & FinOps: Secured a Trusted Research Environment for sensitive NHS data—leading a Jisc-assessed Cyber Essentials Plus audit (Qualys across 23 hosts), NHS DSP Toolkit gap analysis, and security policies—and built an AWS Cost Explorer/Slurm usage baseline to enable grant cost recovery via AWS Budgets"
+        "Deployed LSE's NVIDIA H200 GPU HPC cluster end to end, from racking to the software stack (Slurm, Spack, Active Directory)",
+        "Built the cluster's Open OnDemand web portal, automated with Ansible in GitLab CI, giving 1,000 users self-service access to on-premises GPUs, AWS HPC and RONIN",
+        "Lead the decommissioning of the legacy HPC platform (Fabian) and the migration of researchers to the GPU cluster and AWS, removing £400K a year in costs",
+        "Operate the RONIN AWS research platform for 25 projects and 1,000 users, covering IAM, storage and VM life cycles",
+        "Designed an automated three-tier image pipeline (EC2 Image Builder, Lambda, EventBridge) that packages licensed software such as Stata for Ubuntu and Windows",
+        "Designed the AWS infrastructure for a research team's RAG pipeline, planned multi-terabyte data migrations, and wrote onboarding and training guides",
+        "Secured a Trusted Research Environment for NHS data by leading a Jisc-assessed Cyber Essentials Plus audit (Qualys, 23 hosts), an NHS DSP Toolkit gap analysis and new security policies",
+        "Contained a critical (CVSS 9.2) PHP remote code execution risk on a public platform: isolated access, patched and verified the fix, confirmed no compromise from the logs, and reviewed all other AWS accounts",
+        "Built an AWS Cost Explorer and Slurm usage baseline that lets research grants recover compute costs through AWS Budgets"
       ]
     },
     {
       "id": "career-break-2025",
-      "name": "Independent projects",
+      "name": "Independent work",
       "position": "Career break",
       "startDate": "2025-01",
       "endDate": "2026-01",
-      "summary": "Took a planned career break whilst building independent cloud, automation, and infrastructure projects (github.com/humzamalak | humzamalak.dev).",
+      "summary": "Took a planned career break to build AI agent and cloud automation tools (github.com/humzamalak).",
       "highlights": []
     },
     {
@@ -56,47 +59,41 @@
       "startDate": "2023-10",
       "endDate": "2025-01",
       "highlights": [
-        "Re-architected a legacy monolith into Kubernetes microservices on AWS EKS, accelerating deployment times by 60%",
-        "Automated release pipelines with Jenkins, Bitbucket, and Kubernetes, eliminating 70% of manual deployment steps",
-        "Built multi-region AWS infrastructure in Terraform with failover-aware MongoDB Atlas connections, ensuring zero data loss during cluster disruptions",
-        "Deployed centralised observability (ELK, Prometheus, Grafana) that shortened incident resolution by 40%, replaced plaintext secrets with HashiCorp Vault, and standardised test, staging, and production environments with Helm"
+        "Re-architected a legacy monolith into Kubernetes microservices on AWS EKS, cutting deployment time by 60%",
+        "Automated release pipelines with Jenkins, Bitbucket and Kubernetes, removing 70% of manual deployment steps",
+        "Built multi-region AWS infrastructure in Terraform with failover-aware MongoDB Atlas connections, with no data loss during cluster outages",
+        "Deployed central observability (ELK, Prometheus, Grafana), cutting incident resolution time by 40%",
+        "Replaced plaintext secrets with HashiCorp Vault and standardised test, staging and production environments with Helm"
       ]
     },
     {
       "id": "devops-pa-2021-2023",
       "name": "PA Consulting",
       "position": "DevOps Engineer",
-      "description": "UK Home Office Programme (SC Cleared)",
+      "description": "UK Home Office programme (SC cleared)",
       "location": "Remote, UK",
       "startDate": "2021-09",
       "endDate": "2023-09",
       "highlights": [
-        "Operated production AWS (EC2, S3, IAM, EKS) platforms supporting 10,000+ concurrent users at 99.9% uptime, presenting technical progress and architecture updates directly to senior Home Office and PA Consulting stakeholders",
-        "Tripled deployment frequency and removed 60% of manual release steps through CI/CD automation across Jenkins, GitHub Actions, and GitLab CI",
-        "Halved infrastructure provisioning time by refactoring Terraform modules and CloudFormation stacks, and reduced mean time to recovery by 35% through structured incident response and root cause analysis"
+        "Operated production AWS platforms (EC2, S3, IAM, EKS) serving 10,000+ concurrent users at 99.9% uptime",
+        "Presented progress and architecture updates to senior Home Office and PA Consulting stakeholders",
+        "Tripled deployment frequency and removed 60% of manual release steps through CI/CD automation (Jenkins, GitHub Actions, GitLab CI)",
+        "Halved provisioning time by refactoring Terraform modules and CloudFormation stacks",
+        "Reduced mean time to recovery by 35% through structured incident response and root cause analysis"
       ]
     },
     {
-      "id": "devops-penta-3mo",
-      "name": "Penta Technology",
-      "position": "DevOps Engineer",
-      "location": "Remote, UK",
-      "startDate": "2021-03",
-      "endDate": "2021-05",
-      "highlights": [
-        "Automated microservices CI/CD (reducing releases from hours to minutes), maintained dev/prod parity with Terraform and Ansible, and operated MinIO object storage on Kubernetes"
-      ]
-    },
-    {
-      "id": "junior-devsecops-grabyo-3mo",
-      "name": "Grabyo",
-      "position": "Junior DevSecOps Engineer",
+      "id": "devops-early-2020-2021",
+      "name": "Penta Technology and Grabyo",
+      "position": "DevOps Engineer (Penta); Junior DevSecOps Engineer (Grabyo)",
       "location": "Remote, UK",
       "startDate": "2020-11",
-      "endDate": "2021-01",
+      "endDate": "2021-05",
       "highlights": [
-        "Automated AWS networking with Terraform (80% faster environment setup), standardised Ansible (50% fewer configuration errors), and containerised core services with Docker and Kubernetes"
-      ]
+        "Automated microservices CI/CD at Penta, cutting releases from hours to minutes, and ran MinIO object storage on Kubernetes",
+        "Automated AWS networking in Terraform at Grabyo (80% faster environment setup) and standardised Ansible (50% fewer configuration errors)"
+      ],
+      "description": ""
     }
   ],
   "education": [
@@ -109,30 +106,36 @@
   ],
   "certificates": [
     {
-      "name": "SC Security Clearance (held via PA Consulting, Home Office)",
+      "name": "SC security clearance (Home Office, via PA Consulting; now lapsed)",
       "startDate": "2021",
       "endDate": "2023"
     }
   ],
   "skills": [
     {
+      "name": "GPU, HPC & AI platforms",
+      "keywords": [
+        "NVIDIA H200 GPU clusters",
+        "Slurm",
+        "Spack",
+        "Open OnDemand",
+        "RAG infrastructure on AWS",
+        "Claude API",
+        "OpenRouter",
+        "MCP"
+      ]
+    },
+    {
       "name": "Cloud & IaC",
       "keywords": [
-        "AWS",
-        "EKS",
-        "EC2",
-        "S3",
-        "IAM",
-        "VPC",
-        "Lambda",
-        "EventBridge",
+        "AWS (EKS, EC2, S3, IAM, VPC, Lambda, EventBridge, EC2 Image Builder)",
         "Terraform",
         "CloudFormation",
         "Ansible"
       ]
     },
     {
-      "name": "Containers, CI/CD & Observability",
+      "name": "Containers, CI/CD & observability",
       "keywords": [
         "Kubernetes",
         "Docker",
@@ -142,19 +145,17 @@
         "Jenkins",
         "Prometheus",
         "Grafana",
-        "ELK Stack"
+        "ELK"
       ]
     },
     {
-      "name": "GPU/HPC, Data & Security",
+      "name": "Security & compliance",
       "keywords": [
-        "NVIDIA H200 GPU Clusters",
-        "Slurm",
-        "Spack",
-        "Open OnDemand",
-        "MongoDB Atlas",
-        "MinIO",
+        "NHS DSP Toolkit",
+        "Cyber Essentials Plus",
+        "Qualys",
         "HashiCorp Vault",
+        "IAM",
         "Active Directory"
       ]
     },
@@ -168,8 +169,8 @@
     }
   ],
   "meta": {
-    "version": "1",
-    "lastModified": "2026-12-17",
+    "version": "2",
+    "lastModified": "2026-12-20",
     "canonical": "https://humzamalak.dev/cv.json"
   }
 }

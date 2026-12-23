@@ -46,7 +46,7 @@ const siteExtras: Record<string, SiteExtras> = {
     highlights: ["HPC Cluster Build", "Fabian Migration Lead", "RONIN Research Platform", "NHS Trusted Research Environment"],
   },
   "career-break-2025": {
-    description: "Took a planned career break whilst building independent cloud, automation, and infrastructure projects (github.com/humzamalak | humzamalak.dev).",
+    description: "Took a planned career break to build AI agent and cloud automation tools (github.com/humzamalak).",
     metrics: [],
     techStack: ["AWS", "Kubernetes", "Terraform", "GitHub Actions"],
     highlights: ["Independent cloud and infrastructure projects"],
@@ -63,17 +63,11 @@ const siteExtras: Record<string, SiteExtras> = {
     techStack: ["AWS", "EC2", "S3", "IAM", "EKS", "Terraform", "CloudFormation", "Jenkins", "GitLab CI", "GitHub Actions", "Kubernetes", "Docker", "Python", "Bash", "Git", "Bitbucket"],
     highlights: ["High Availability", "CI/CD Automation", "Infrastructure as Code", "Incident Response", "Cross-Functional Collaboration"],
   },
-  "devops-penta-3mo": {
-    description: "Automated microservices CI/CD, reducing releases from hours to minutes.",
-    metrics: [{"label": "Release Time", "value": "minutes", "improvement": "from hours"}],
-    techStack: ["Terraform", "Ansible", "Kubernetes", "Docker", "Jenkins", "Git"],
-    highlights: ["Environment Parity", "Microservices CI/CD"],
-  },
-  "junior-devsecops-grabyo-3mo": {
-    description: "Automated AWS networking with Terraform, making environment setup 80% faster.",
-    metrics: [{"label": "Environment Setup Time", "value": 80, "unit": "%", "improvement": "reduction"}, {"label": "Configuration Errors", "value": 50, "unit": "%", "improvement": "reduction"}],
-    techStack: ["AWS", "Terraform", "Docker", "Kubernetes", "Ansible", "Git"],
-    highlights: ["Network Automation", "Containerisation", "Secure Provisioning"],
+  "devops-early-2020-2021": {
+    description: "Automated microservices CI/CD at Penta, reducing releases from hours to minutes, and AWS networking with Terraform at Grabyo, making environment setup 80% faster.",
+    metrics: [{"label": "Release Time", "value": "minutes", "improvement": "from hours"}, {"label": "Environment Setup Time", "value": 80, "unit": "%", "improvement": "reduction"}, {"label": "Configuration Errors", "value": 50, "unit": "%", "improvement": "reduction"}],
+    techStack: ["AWS", "Terraform", "Ansible", "Kubernetes", "Docker", "Jenkins", "Git"],
+    highlights: ["Microservices CI/CD", "Network Automation"],
   },
 };
 
