@@ -6,6 +6,7 @@ describe("cv.json is the one source of CV facts", () => {
     expect(experience.map(r => r.id)).toEqual(cv.work.map(w => w.id));
     for (const [i, work] of cv.work.entries()) {
       const role = experience[i];
+      expect(role.company).toBeTruthy();
       expect(role.company).toBe(work.name);
       expect(role.role).toBe(work.position);
       expect(role.startDate).toBe(work.startDate);
@@ -27,7 +28,7 @@ describe("cv.json is the one source of CV facts", () => {
   it("lists education and clearances from the CV", () => {
     expect(education).toEqual([
       "BSc Computer Science (Hons), University of Kent, 2019",
-      "SC Security Clearance (held via PA Consulting, Home Office), 2021–2023",
+      "SC security clearance (Home Office, via PA Consulting; now lapsed), 2021–2023",
     ]);
   });
 
