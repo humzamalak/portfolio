@@ -5,7 +5,7 @@
     "label": "Cloud & AI Platform Engineer (GPU, AWS, Kubernetes)",
     "email": "humzatmalak@gmail.com",
     "url": "https://humzamalak.dev",
-    "summary": "Cloud and AI platform engineer with 5+ years of experience building and running production AWS, Kubernetes and GPU/HPC platforms in regulated environments, including UK Home Office and NHS data. Deployed the NVIDIA H200 GPU cluster at LSE and now runs self-service GPU and AWS platforms for 1,000 researchers. Works directly with research teams to turn AI, data and compute needs into reliable platforms.",
+    "summary": "Cloud and AI platform engineer with 5+ years of experience building and running production AWS, Kubernetes and GPU/HPC platforms in regulated environments, including UK Home Office and NHS data. Helped configure the NVIDIA H200 GPU cluster at LSE and now runs self-service GPU and AWS platforms for 1,000 researchers. Works directly with research teams to turn AI, data and compute needs into reliable platforms.",
     "location": {
       "city": "London",
       "countryCode": "GB"
@@ -31,7 +31,7 @@
       "description": "Data and Technology Services",
       "startDate": "2026-01-12",
       "highlights": [
-        "Deployed LSE's NVIDIA H200 GPU HPC cluster end to end, from racking to the software stack (Slurm, Spack, Active Directory)",
+        "Helped configure LSE's NVIDIA H200 GPU HPC cluster and installed its software stack (Slurm, Spack, Active Directory)",
         "Built the cluster's Open OnDemand web portal, automated with Ansible in GitLab CI, giving 1,000 users self-service access to on-premises GPUs, AWS HPC and RONIN",
         "Lead the decommissioning of the legacy HPC platform (Fabian) and the migration of researchers to the GPU cluster and AWS, removing £400K a year in costs",
         "Operate the RONIN AWS research platform for 25 projects and 1,000 users, covering IAM, storage and VM life cycles",
@@ -169,8 +169,8 @@
     }
   ],
   "meta": {
-    "version": "2",
-    "lastModified": "2026-12-20",
+    "version": "3",
+    "lastModified": "2026-12-29",
     "canonical": "https://humzamalak.dev/cv.json"
   }
 }

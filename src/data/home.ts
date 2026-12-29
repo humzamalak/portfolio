@@ -98,7 +98,7 @@ function buildBase(notes: HomeNote[]): Omit<HomeData, "skillRefs"> {
     email: CONTACT_EMAIL,
     github: GITHUB_URL,
     linkedin: LINKEDIN_URL,
-    now: ["Leading the move off Fabian, LSE’s legacy HPC platform (£400k/year saved)", "Deploying LSE’s NVIDIA H200 GPU cluster and its Open OnDemand portal for 1,000 users", "Running RONIN, LSE’s AWS research platform, for 25 research projects"],
+    now: ["Leading the move off Fabian, LSE’s legacy HPC platform (£400k/year saved)", "Helping configure LSE’s NVIDIA H200 GPU cluster, with its Open OnDemand portal for 1,000 users", "Running RONIN, LSE’s AWS research platform, for 25 research projects"],
     goal: "Next, I want a forward deployed engineering role: embedded with customers, scoping the real problem, and shipping working systems in their environment, from the first call to production.",
     capabilities: [
       { title: "Embedded delivery", body: "Work directly with users and clients: scope the problem, build in their environment, hand over to their team, and own it to production." },

@@ -40,10 +40,10 @@ type SiteExtras = Pick<ExperienceRole, "description" | "metrics" | "techStack" |
 // /cv.json, and the job search bot reads it from there. Change the CV there, not here.
 const siteExtras: Record<string, SiteExtras> = {
   "hpc-lse-2025": {
-    description: "Leading the decommissioning of LSE’s legacy HPC platform (Fabian), a £400k/year saving, deploying a new NVIDIA H200 GPU cluster with an Open OnDemand portal for 1,000 users, running the RONIN research platform on AWS, and securing a Trusted Research Environment for sensitive NHS data.",
+    description: "Leading the decommissioning of LSE’s legacy HPC platform (Fabian), a £400k/year saving, helping configure a new NVIDIA H200 GPU cluster and building its Open OnDemand portal for 1,000 users, running the RONIN research platform on AWS, and securing a Trusted Research Environment for sensitive NHS data.",
     metrics: [],
     techStack: ["Slurm", "Open OnDemand", "RONIN", "AWS", "Ansible", "Qualys"],
-    highlights: ["HPC Cluster Build", "Fabian Migration Lead", "RONIN Research Platform", "NHS Trusted Research Environment"],
+    highlights: ["HPC Cluster Setup", "Fabian Migration Lead", "RONIN Research Platform", "NHS Trusted Research Environment"],
   },
   "career-break-2025": {
     description: "Took a planned career break to build AI agent and cloud automation tools (github.com/humzamalak).",
